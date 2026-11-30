@@ -577,3 +577,16 @@
 - Portability: 無機器路徑；在不送這個鍵的終端機上也不會造成影響。
 - Chezmoi: 更新 `keymaps.lua`。
 - Verification: headless Neovim 觸發 VeryLazy 後，`maparg('<M-C-F12>', 'c'/'i')` 回傳 `<Nop>`，`<C-v>` 在 c 模式仍是 `<C-R>+`。尚未在 noctty + psmux 裡實際按鍵測試。
+
+## 2026-11-30T21:21:09+08:00 - Widen picker preview and scroll it horizontally
+
+- Status: Completed
+- Machine: tc-tseng
+- Platform: windows/x64
+- Scope: `lua/plugins/ui.lua`
+- Summary: Snacks picker preview uses `sidescrolloff=999` so the cursor column stays centred in deeply nested code, and the preview width grows from 0.5 to 0.62.
+- Important records:
+  - The change was made in the runtime file first and captured with a scoped `chezmoi re-add`.
+- Portability: No machine-specific paths.
+- Chezmoi: Updated the existing managed source.
+- Verification: Scoped `chezmoi status` was empty after re-add; behaviour not re-tested.
