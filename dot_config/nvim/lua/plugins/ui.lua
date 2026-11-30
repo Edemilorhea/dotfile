@@ -123,6 +123,31 @@ return {
             -- 在大型 C# 檔案上占游標移動成本的 75%。
             opts.words = opts.words or {}
             opts.words.enabled = false
+
+            -- Picker 預覽：巢狀太深時參照位置會被擠到右側切掉。
+            -- sidescrolloff=999 讓預覽水平捲動、把游標所在欄置中；預覽寬度由 0.5 加到 0.62。
+            opts.picker = opts.picker or {}
+            opts.picker.win = opts.picker.win or {}
+            opts.picker.win.preview = opts.picker.win.preview or {}
+            opts.picker.win.preview.wo =
+                vim.tbl_extend("force", opts.picker.win.preview.wo or {}, { sidescrolloff = 999 })
+            opts.picker.layouts = opts.picker.layouts or {}
+            opts.picker.layouts.default = {
+                layout = {
+                    box = "horizontal",
+                    width = 0.8,
+                    min_width = 120,
+                    height = 0.8,
+                    {
+                        box = "vertical",
+                        border = true,
+                        title = "{title} {live} {flags}",
+                        { win = "input", height = 1, border = "bottom" },
+                        { win = "list", border = "none" },
+                    },
+                    { win = "preview", title = "{preview}", border = true, width = 0.62 },
+                },
+            }
         end,
     },
 
