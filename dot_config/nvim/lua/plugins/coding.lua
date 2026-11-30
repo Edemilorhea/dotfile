@@ -50,9 +50,11 @@ return {
         },
     },
 
-    -- blink.cmp：版本與 Enter 確認交給 LazyVim 預設。
+    -- blink.cmp：鎖在 v1。main 已是 v2（需 blink.lib），新機器首次安裝可能直接抓到 main。
+    -- Enter 確認交給 LazyVim 預設。
     {
         "saghen/blink.cmp",
+        version = "1.*",
         opts = {
             keymap = {
                 -- <Tab>：有選單時接受 → snippet 下一欄 → Copilot 建議 → 一般 Tab。

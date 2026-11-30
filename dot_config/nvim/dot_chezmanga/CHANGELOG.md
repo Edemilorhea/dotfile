@@ -590,3 +590,18 @@
 - Portability: No machine-specific paths.
 - Chezmoi: Updated the existing managed source.
 - Verification: Scoped `chezmoi status` was empty after re-add; behaviour not re-tested.
+
+## 2026-12-01T01:10:20+08:00 - Pin blink.cmp to v1 in user spec
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `lua/plugins/coding.lua`
+- Summary: The blink.cmp spec now sets `version = "1.*"` so a fresh machine installs v1 instead of the main branch.
+- Important records:
+  - blink.cmp main is now v2, which requires `saghen/blink.lib`. This machine had cloned main (`d4318ec`) on first install despite LazyVim's `version = "*"`, causing `module 'blink.lib' not found` on CmdlineEnter.
+  - `lazy-lock.json` is not managed (commit `eb09954`), so the spec is the only cross-machine pin. v2 migration was deferred by the user.
+  - This machine was moved back with `Lazy! update blink.cmp`.
+- Portability: No machine-specific paths.
+- Chezmoi: Updated the existing managed source.
+- Verification: After the update, blink.cmp is at `v1.10.2` and the lock entry is `78336bc`. Interactive completion not tested.
