@@ -82,7 +82,7 @@
                     ]
                 },
                 "codex-sol": {
-                    "name": "GPT-6 Sol (fallback Claude Opus)",
+                    "name": "GPT-6.2 Sol (fallback Claude Opus)",
                     "modelID": "Codex-Sol",
                     "limit": { "context": 872000, "output": 128000 },
                     "variants": [
@@ -93,7 +93,7 @@
                     ]
                 },
                 "codex-astra": {
-                    "name": "GPT-6 Astra (fallback Claude Opus)",
+                    "name": "GPT-6.2 Astra (fallback Claude Opus)",
                     "modelID": "Codex-Astra",
                     "limit": { "context": 872000, "output": 128000 },
                     "variants": [
@@ -112,6 +112,16 @@
                         { "id": "medium", "settings": { "reasoningEffort": "medium" } },
                         { "id": "high", "settings": { "reasoningEffort": "high" } },
                         { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } }
+                    ]
+                },
+                "gemini-hydrogen": {
+                    "name": "Gemini 4 Hydrogen Sonar (fallback Claude Sonnet, Codex Luna)",
+                    "modelID": "Gemini-Hydrogen",
+                    "limit": { "context": 872000, "output": 65536 },
+                    "variants": [
+                        { "id": "low", "settings": { "reasoningEffort": "low" } },
+                        { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+                        { "id": "high", "settings": { "reasoningEffort": "high" } }
                     ]
                 }
             }

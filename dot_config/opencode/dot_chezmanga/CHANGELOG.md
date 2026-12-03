@@ -1,5 +1,19 @@
 # OpenCode Chezmoi Changelog
 
+## 2026-12-03T13:52:20+08:00 - Add Gemini-Hydrogen omniroute model, rename Codex 6.2 combos
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: Windows x64
+- Scope: `opencode.json` (`providers.omniroute.models`)
+- Summary: Added `omniroute/gemini-hydrogen` for the new OmniRoute combo `Gemini-Hydrogen` (`antigravity/gemini-4-hydrogen-sonar` -> `claude/claude-sonnet-5-5` -> `codex/gpt-6-luna`). Renamed `codex-sol` / `codex-astra` display names to GPT-6.2 because the OmniRoute combos now target `gpt-6.2-sol` / `gpt-6.2-astra`.
+- Important records:
+  - Output limit 65536 follows the Antigravity Gemini output limit; variants stop at `high` (no `xhigh` for Gemini).
+  - Combo edits themselves live in the OmniRoute DB on the VPS, not in chezmoi.
+- Portability: No paths or machine values.
+- Chezmoi: Edited existing modify template.
+- Verification: Applied; not tested with a live request.
+
 ## 2026-11-11T16:30:00+08:00 - Hand oh-my-opencode-slim.jsonc to opencode-assets
 
 - Status: Completed
