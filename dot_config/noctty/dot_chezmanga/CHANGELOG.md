@@ -74,3 +74,16 @@
 - Portability: Platform-neutral keybind; no paths.
 - Chezmoi: Updated the managed source and applied only the noctty targets.
 - Verification: Scoped apply only. Pasting text and an image in noctty was not performed by the agent.
+
+## 2026-12-05T12:21:00+08:00 - Set font size to 13 and disable window state restore
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: windows/x64
+- Scope: `config.ghostty`
+- Summary: Raised `font-size` from 12 to 13 and added `window-save-state = never` so noctty does not restore the previous window layout.
+- Important records:
+  - Both lines were edited in the target first and captured with `chezmoi re-add`.
+- Portability: Platform-neutral settings; no paths.
+- Chezmoi: Re-added the target into the managed source.
+- Verification: `chezmoi status` clean for noctty; reload in noctty not verified by the agent.
