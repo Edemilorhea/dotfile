@@ -1,5 +1,18 @@
 # Neovim Chezmoi Changelog
 
+## 2026-12-02T16:57:00+08:00 - Correct gi and gI descriptions
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: windows/x64
+- Scope: `lua/config/which-key-builtin.lua`
+- Summary: Corrected the `gi` description to its built-in insert-position behavior and added `gI` for jumping to implementation.
+- Important records:
+  - Descriptions only; existing keymaps were not changed.
+- Portability: No machine-specific paths or behavior added.
+- Chezmoi: Updated the managed source and applied the target.
+- Verification: Scoped source-to-target status checked; runtime behavior not tested.
+
 ## 2026-08-21T21:26:29+08:00 - Initialize management scope
 
 - Status: Completed
