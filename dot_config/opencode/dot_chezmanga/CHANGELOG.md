@@ -14,6 +14,20 @@
 - Chezmoi: Edited existing modify template.
 - Verification: Applied; not tested with a live request.
 
+## 2026-12-01T11:54:41+08:00 - Set global Plane MCP to SideProject
+
+- Status: Completed
+- Machine: tc-tseng
+- Platform: Windows x64
+- Scope: `opencode.json` (MCP entry owned by opencode-assets)
+- Summary: Added a global Plane MCP connection to the `sideproject` workspace at `https://plane.edemilorhea.tw`; other project workspaces remain project-specific.
+- Important records:
+  - Source asset: `E:/tools/opencode-assets/external-assets.json`, ID `plane-mcp-sideproject`.
+  - API key stays in `PLANE_API_KEY`; no credential stored in configuration.
+- Portability: Plane server and workspace shared; the API key comes from the machine environment.
+- Chezmoi: MCP key is deliberately owned by opencode-assets and passed through by the chezmoi modify template; this changelog is managed by chezmoi.
+- Verification: Asset apply succeeded and the global config contains `PLANE_WORKSPACE_SLUG=sideproject`; the Plane tools appeared in OpenCode. No Plane data was changed.
+
 ## 2026-11-11T16:30:00+08:00 - Hand oh-my-opencode-slim.jsonc to opencode-assets
 
 - Status: Completed
