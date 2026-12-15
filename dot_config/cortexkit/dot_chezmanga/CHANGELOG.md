@@ -1,5 +1,16 @@
 # Cortexkit Chezmoi Changelog
 
+## 2026-12-11T22:28:17+08:00 - Raise Magic Context folding threshold
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `magic-context.jsonc`
+- Summary: Raised `execute_threshold_tokens.default` from 250000 to 450000.
+- Portability: No machine-specific configuration added.
+- Chezmoi: Updated the existing managed source and applied the two scoped targets.
+- Verification: No live folding test.
+
 ## 2026-10-05T21:45:05+08:00 - Manage Magic Context config
 
 - Status: Completed
