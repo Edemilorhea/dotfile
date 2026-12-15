@@ -1,5 +1,20 @@
 # OpenCode Chezmoi Changelog
 
+## 2026-12-09T12:55:00+08:00 - Add Grok omniroute model
+
+- Status: Completed
+- Machine: TC
+- Platform: Windows x64
+- Scope: `opencode.json` (`providers.omniroute.models`)
+- Summary: Added `omniroute/grok` for the new OmniRoute combo `Grok` (`gc/grok-4.7` -> `antigravity/gemini-4-hydrogen-sonar` -> `codex/gpt-6.2-sol`, priority), intended for general Q&A.
+- Important records:
+  - Grok goes through the Grok Build OAuth provider (`grok-cli`). `grok-web` cookie validation is blocked by Cloudflare on the VPS datacenter IP.
+  - Context 500000 is the `/v1/models` value for `gc/grok-4.7`; OmniRoute reports no output limit, so 65536 is a conservative value.
+  - The combo lives in the OmniRoute DB on the VPS, not in chezmoi.
+- Portability: No paths or machine values.
+- Chezmoi: Edited existing modify template.
+- Verification: One live request through combo `Grok` answered from `grok-4.7`.
+
 ## 2026-12-03T13:52:20+08:00 - Add Gemini-Hydrogen omniroute model, rename Codex 6.2 combos
 
 - Status: Completed
