@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 # config in ~/.config/opencode, data/state/cache in ~/.local/share/opencode,
 # ~/.local/state/opencode, and ~/.cache/opencode. Bump $version to reinstall
 # the binary: chezmoi reruns this script whenever its rendered content changes.
-$version = '2.0.15'
+$version = '2.5.1'
 
 $binDir = [System.IO.Path]::GetFullPath((Join-Path $HOME '.opencode/bin'))
 $exe = Join-Path $binDir 'opencode.exe'
