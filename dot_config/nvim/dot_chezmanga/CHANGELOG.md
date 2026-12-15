@@ -1,5 +1,19 @@
 # Neovim Chezmoi Changelog
 
+## 2026-12-11T23:42:55+08:00 - Enable Go language support
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `lazyvim.json`
+- Summary: Enabled the LazyVim `lang.go` extra, which adds the gopls LSP, the go/gomod/gosum/gowork treesitter parsers, and Go formatting and lint tools through Mason.
+- Important records:
+  - Go needs no project or solution loading; gopls finds the module root from the nearest `go.mod`.
+  - Requires `go` on PATH; Mason installs gopls and the other tools on the next Neovim start.
+- Portability: No machine-specific paths added.
+- Chezmoi: Updated the managed source and applied the target.
+- Verification: Scoped source-to-target status checked; Neovim runtime not tested.
+
 ## 2026-12-02T16:57:00+08:00 - Correct gi and gI descriptions
 
 - Status: Completed
