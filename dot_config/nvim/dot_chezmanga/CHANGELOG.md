@@ -618,3 +618,18 @@
 - Portability: No machine-specific paths.
 - Chezmoi: Updated the existing managed source.
 - Verification: After the update, blink.cmp is at `v1.10.2` and the lock entry is `78336bc`. Interactive completion not tested.
+
+## 2026-12-15T22:05:25+08:00 - Paste the local clipboard over SSH inside tmux
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `lua/core/options.lua`
+- Summary: When `SSH_TTY` and `TMUX` are set, `vim.g.clipboard` copies with OSC 52 and pastes by running `tmux refresh-client -l` and then reading `tmux save-buffer -`.
+- Important records:
+  - tmux answers OSC 52 read requests itself with its own buffer, so the request never reached the outer terminal.
+  - `refresh-client -l` is asynchronous; paste waits up to 500 ms for the buffer to change. An identical clipboard content also ends at the timeout.
+  - Needs tmux 3.2+ on the remote and `clipboard-read = allow` in noctty.
+- Portability: Only activates in SSH + tmux sessions; local Windows behavior is unchanged.
+- Chezmoi: Updated the existing managed source and applied the target.
+- Verification: Not verified by the agent on a remote host.

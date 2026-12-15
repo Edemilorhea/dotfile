@@ -87,3 +87,17 @@
 - Portability: Platform-neutral settings; no paths.
 - Chezmoi: Re-added the target into the managed source.
 - Verification: `chezmoi status` clean for noctty; reload in noctty not verified by the agent.
+
+## 2026-12-15T22:05:25+08:00 - Allow OSC 52 clipboard reads
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `config.ghostty`
+- Summary: Added `clipboard-read = allow` so programs over SSH (`tmux refresh-client -l`, Neovim) can read the Windows clipboard through OSC 52 without a prompt.
+- Important records:
+  - Security trade-off: any program on a connected remote host can read the local clipboard.
+  - Edited source and target identically. The target on this machine still lacks the earlier `font-size = 13` and `window-save-state = never` changes from TC-TSENG; they were not applied here.
+- Portability: Platform-neutral setting; no paths.
+- Chezmoi: Updated the existing managed source.
+- Verification: Not verified by the agent; needs noctty reload and an SSH paste test.

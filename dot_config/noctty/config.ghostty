@@ -28,6 +28,8 @@ background-opacity = 0.95
 confirm-close-surface = true
 mouse-hide-while-typing = true
 copy-on-select = false
+# Let SSH programs (tmux refresh-client -l, Neovim) read the clipboard via OSC 52 without a prompt.
+clipboard-read = allow
 window-save-state = never
 
 # Colors

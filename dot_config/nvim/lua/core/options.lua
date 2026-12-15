@@ -15,6 +15,24 @@ function M.setup()
     opt.fileencodings = "ucs-bom,utf-8,big5,gb18030,euc-jp,euc-kr,shift-jis,latin1"
 
     opt.clipboard = "unnamedplus"
+    -- SSH 加 tmux：tmux 會自己回答 OSC 52 讀取請求，回傳舊的 paste buffer。
+    -- 貼上前先用 refresh-client -l 向外層終端機要 Windows 剪貼簿，再讀 tmux buffer。
+    local ok, osc52 = pcall(require, "vim.ui.clipboard.osc52")
+    if ok and vim.env.SSH_TTY and vim.env.TMUX then
+        local function paste()
+            local old = vim.fn.system("tmux save-buffer - 2>/dev/null")
+            vim.fn.system("tmux refresh-client -l")
+            vim.wait(500, function()
+                return vim.fn.system("tmux save-buffer - 2>/dev/null") ~= old
+            end, 20)
+            return vim.fn.systemlist("tmux save-buffer - 2>/dev/null")
+        end
+        vim.g.clipboard = {
+            name = "osc52-tmux",
+            copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+            paste = { ["+"] = paste, ["*"] = paste },
+        }
+    end
     opt.ignorecase = true
     opt.smartcase = true
 
