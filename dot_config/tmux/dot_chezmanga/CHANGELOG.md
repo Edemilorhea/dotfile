@@ -21,3 +21,11 @@
 - Scope: `tmux.conf`, `run_once_install-tpm.sh.tmpl`
 - Summary: TPM now lives in `~/.config/tmux/plugins/tpm`, next to the other plugins; set `@tokyo-night-tmux_window_id_style none`.
 - Portability: `run_once_install-tpm.sh.tmpl` stays guarded by `.chezmoi.os != "windows"`; Windows uses psmux instead.
+
+## 2026-12-15 - Use OSC 52 for clipboard
+
+- Status: Completed
+- Platform: linux
+- Scope: `tmux.conf`
+- Summary: Set `set-clipboard on` so tmux and inner programs copy to the local terminal clipboard through OSC 52; copy-mode `y` uses `copy-selection-and-cancel` instead of `xclip`, which has no X display over SSH.
+- Follow-up: Set `allow-passthrough on`; OpenCode wraps OSC 52 in `\ePtmux;` inside tmux, which tmux drops by default.
