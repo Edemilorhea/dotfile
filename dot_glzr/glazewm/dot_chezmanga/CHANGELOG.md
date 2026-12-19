@@ -271,3 +271,18 @@
 - Portability: No new paths.
 - Chezmoi: Updated managed source and applied the three targets.
 - Verification: `node --check` and PowerShell AST parsing of the edited scripts; scoped `chezmoi status` clean; edited source files use LF. `wm-reload-config` was not run because GlazeWM is not running.
+
+## 2026-12-20T02:46:03+08:00 - Alt+Shift+V pastes a clipboard image to OpenCode over SSH
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64 (authored remotely; runs on Windows)
+- Scope: `scripts/paste-image-over-ssh.ps1`, `config.yaml.tmpl`
+- Summary: `Alt+Shift+V` uploads the Windows clipboard image with `scp` to `root@76.13.195.120:/tmp/opencode/`, then pastes the remote path into the focused terminal with Ctrl+Shift+V and restores the image on the clipboard.
+- Important records:
+  - OpenCode in noctty -> ssh -> tmux reads the server clipboard, which has no display, so a Windows clipboard image cannot reach it through the terminal.
+  - Requires key-based SSH login from Windows (`BatchMode=yes`). Each run logs to `%LOCALAPPDATA%/glazewm/paste-image.log`.
+  - Ctrl+Shift+V is used because noctty's Ctrl+V is rebound to the psmux marker key.
+- Portability: Target host is a literal in the binding; change `-Target` per machine if needed.
+- Chezmoi: Added the script and updated the managed config template.
+- Verification: PowerShell parser reports no errors. Not run on Windows.
