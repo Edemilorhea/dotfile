@@ -143,6 +143,24 @@ function czgit {
 
 function ocRider { opencode --port 4096 }
 
+# chezmoi：開 shell 時在背景 fetch（10 分鐘最多一次），遠端有新 commit 就提示，不自動套用
+$czSrc = Join-Path $HOME '.local/share/chezmoi'
+if (Test-Path -LiteralPath (Join-Path $czSrc '.git')) {
+    $czBehind = [int](git -C $czSrc rev-list --count 'HEAD..@{u}' 2>$null)
+    if ($czBehind -gt 0) {
+        Write-Host "chezmoi：遠端有 $czBehind 個新 commit，請執行 chezmoi update" -ForegroundColor Yellow
+    }
+    $czStamp = Join-Path $HOME '.cache/chezmoi-fetch-stamp'
+    $czStampItem = Get-Item -LiteralPath $czStamp -ErrorAction SilentlyContinue
+    if (-not $czStampItem -or $czStampItem.LastWriteTime -lt (Get-Date).AddMinutes(-10)) {
+        New-Item -ItemType File -Path $czStamp -Force | Out-Null
+        $env:GIT_TERMINAL_PROMPT = '0'
+        Start-Process git -ArgumentList '-C', "`"$czSrc`"", 'fetch', '-q' -WindowStyle Hidden
+        Remove-Item Env:GIT_TERMINAL_PROMPT
+    }
+}
+Remove-Variable czSrc, czBehind, czStamp, czStampItem -ErrorAction SilentlyContinue
+
 function myhelp {
     Write-Host "`n📌 自訂指令清單 (從 profile 自動掃描)`n" -ForegroundColor Cyan
     Select-String -Path $PROFILE -Pattern '^function ' |

@@ -31,6 +31,14 @@
     command = "git"
     args = ["-C", {{ .chezmoi.sourceDir | quote }}, "pull", "--rebase", "--autostash"]
 
+[hooks.edit.pre]
+    command = "git"
+    args = ["-C", {{ .chezmoi.sourceDir | quote }}, "pull", "--rebase", "--autostash"]
+
+[hooks.re-add.pre]
+    command = "git"
+    args = ["-C", {{ .chezmoi.sourceDir | quote }}, "pull", "--rebase", "--autostash"]
+
 [data]
     gitName = {{ $gitName | quote }}
     gitEmail = {{ $gitEmail | quote }}

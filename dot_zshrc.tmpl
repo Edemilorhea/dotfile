@@ -22,6 +22,9 @@ export SUDO_EDITOR="nvim"
 alias svi='sudoedit'
 alias cls='clear'
 
+# alias: opencode-assets 管理器（不帶 action 進 TUI）
+[ -f ~/tools/opencode-assets/opencode-assets.ps1 ] && alias oca='pwsh -NoProfile -File ~/tools/opencode-assets/opencode-assets.ps1'
+
 # alias: ls 系列，有 eza 就用 eza，沒有就退回 ls
 if command -v eza &>/dev/null; then
   alias ls='eza -a --icons --group-directories-first'
@@ -162,6 +165,27 @@ if command -v fzf &>/dev/null; then
   zle -N fzf-history-widget
   bindkey '^H' fzf-history-widget
 fi
+
+# chezmoi：開 shell 時在背景 fetch（10 分鐘最多一次），遠端有新 commit 就提示，不自動套用
+_cz_src={{ .chezmoi.sourceDir | quote }}
+if [[ -d "$_cz_src/.git" ]]; then
+  _cz_behind=$(git -C "$_cz_src" rev-list --count HEAD..@{u} 2>/dev/null)
+  if (( ${_cz_behind:-0} > 0 )); then
+    _cz_notify() {
+      print -P "%F{yellow}chezmoi：遠端有 $_cz_behind 個新 commit，請執行 chezmoi update%f"
+      add-zsh-hook -d precmd _cz_notify
+      unset -f _cz_notify
+    }
+    autoload -Uz add-zsh-hook
+    add-zsh-hook precmd _cz_notify
+  fi
+  _cz_stamp="${XDG_CACHE_HOME:-$HOME/.cache}/chezmoi-fetch-stamp"
+  if [[ -z "$(find "$_cz_stamp" -mmin -10 2>/dev/null)" ]]; then
+    touch "$_cz_stamp"
+    (GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes" git -C "$_cz_src" fetch -q &>/dev/null &!)
+  fi
+fi
+unset _cz_src _cz_stamp
 
 # ================================
 # p10k prompt

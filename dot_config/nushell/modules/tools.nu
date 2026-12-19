@@ -38,6 +38,21 @@ if (which atuin | is-empty) {
     print "ℹ️  Atuin 整合尚未生成；請執行 refresh-shell-integrations"
 }
 
+# chezmoi：開 shell 時在背景 fetch（10 分鐘最多一次），遠端有新 commit 就提示，不自動套用
+let __cz_src = ($nu.home-dir | path join ".local" "share" "chezmoi")
+if ($__cz_src | path join ".git" | path exists) {
+    let behind = (do { ^git -C $__cz_src rev-list --count "HEAD..@{u}" } | complete)
+    if $behind.exit_code == 0 and (($behind.stdout | str trim | into int) > 0) {
+        print $"(ansi yellow)chezmoi：遠端有 ($behind.stdout | str trim) 個新 commit，請執行 chezmoi update(ansi reset)"
+    }
+    let stamp = ($nu.home-dir | path join ".cache" "chezmoi-fetch-stamp")
+    if (not ($stamp | path exists)) or (((date now) - (ls $stamp | get 0.modified)) > 10min) {
+        mkdir ($stamp | path dirname)
+        touch $stamp
+        job spawn { with-env { GIT_TERMINAL_PROMPT: "0" } { ^git -C $__cz_src fetch -q | complete | ignore } }
+    }
+}
+
 let fnm_bin = ($nu.home-dir | path join ".local" "bin" "fnm")
 if ($nu.os-info.name != "windows") and ($fnm_bin | path exists) {
     let fnm_vars = (^$fnm_bin env --shell bash | lines | where { |l| $l | str starts-with "export " } | parse 'export {name}="{value}"' | where name != "PATH" | reduce --fold {} { |it, acc| $acc | upsert $it.name $it.value })

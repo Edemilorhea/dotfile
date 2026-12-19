@@ -246,3 +246,17 @@
 - Portability: No paths; requires pwsh on PATH.
 - Chezmoi: Already managed; source updated and applied.
 - Verification: Not run (edit inspected only).
+## 2026-12-19T12:59:27+08:00 - Remind about chezmoi remote updates on shell start
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: linux/x64
+- Scope: `modules/tools.nu`
+- Summary: On startup, Nushell prints a yellow reminder when the chezmoi source repo is behind its upstream. It also starts a background `git fetch` at most once every 10 minutes. It never applies updates automatically.
+- Important records:
+  - The behind count comes from the last fetch, so a new remote commit shows up in the next shell after the fetch finishes.
+  - The fetch runs through `job spawn` with `GIT_TERMINAL_PROMPT=0`, so a credential prompt cannot block the shell. `job spawn` requires Nushell 0.103 or newer.
+  - The same logic was added to `dot_zshrc.tmpl` and the PowerShell profile. `.chezmoi.toml.tmpl` now also pulls before `edit` and `re-add`.
+- Portability: The path comes from `$nu.home-dir` and assumes the default source dir `~/.local/share/chezmoi`. The stamp file is `~/.cache/chezmoi-fetch-stamp`.
+- Chezmoi: Already managed; updated source and applied the single target.
+- Verification: Not run; Nushell is not installed on this machine. Only the edit was inspected.
