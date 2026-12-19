@@ -286,3 +286,14 @@
 - Portability: Target host is a literal in the binding; change `-Target` per machine if needed.
 - Chezmoi: Added the script and updated the managed config template.
 - Verification: PowerShell parser reports no errors. Not run on Windows.
+
+## 2026-12-20T02:51:58+08:00 - Remove the Alt+Shift+V image paste binding
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64
+- Scope: `config.yaml.tmpl`, `scripts/paste-image-over-ssh.ps1`
+- Summary: Reverted the 2026-12-20 `Alt+Shift+V` binding. The script moved to `Documents/PowerShell/Scripts/` and runs as the `pimg` profile function.
+- Portability: No change.
+- Chezmoi: Removed the script from this scope and restored the config template.
+- Verification: `config.yaml.tmpl` matches commit 75300b7.

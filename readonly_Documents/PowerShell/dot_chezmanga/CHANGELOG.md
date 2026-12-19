@@ -54,3 +54,17 @@
 - Portability: No hard-coded user path remains for this alias.
 - Chezmoi: Updated the profile source and applied it.
 - Verification: The profile parses; the deployed profile contains the guarded alias.
+## 2026-12-20T02:51:58+08:00 - pimg: send a clipboard image to OpenCode over SSH
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64 (authored remotely; runs on Windows)
+- Scope: `Microsoft.PowerShell_profile.ps1`, `Scripts/paste-image-over-ssh.ps1`
+- Summary: `pimg [-Target user@host]` uploads the Windows clipboard image with `scp` to `/tmp/opencode/` on the server (default `root@76.13.195.120`) and puts the remote path on the clipboard; paste it in OpenCode with Ctrl+Shift+V.
+- Important records:
+  - OpenCode in noctty -> ssh -> tmux reads the server clipboard, which has no display, so a Windows clipboard image cannot reach it through the terminal.
+  - Requires key-based SSH login (`BatchMode=yes`). Each run logs to `%LOCALAPPDATA%/paste-image-over-ssh/paste-image.log`.
+  - Replaces a GlazeWM `Alt+Shift+V` binding from commit 8cbe8b0; the user wants the window manager kept out of it.
+- Portability: Default target is a literal; pass `-Target` for another host.
+- Chezmoi: Moved the script from `.glzr/glazewm/scripts/` and updated the managed profile.
+- Verification: PowerShell parser reports no errors. Not run on Windows.

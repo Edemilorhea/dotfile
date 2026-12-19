@@ -317,10 +317,6 @@ keybindings:
   - commands: ['shell-exec --hide-window pwsh.exe -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File "{{ .chezmoi.homeDir | replace "/" "\\" }}\.glzr\glazewm\scripts\restart-glazewm.ps1"']
     bindings: ['alt+shift+w']
 
-  # Upload the clipboard image to the SSH host and paste its path (OpenCode over ssh).
-  - commands: ['shell-exec --hide-window pwsh.exe -NoLogo -NoProfile -NonInteractive -STA -WindowStyle Hidden -File "{{ .chezmoi.homeDir | replace "/" "\\" }}\.glzr\glazewm\scripts\paste-image-over-ssh.ps1" -Target root@76.13.195.120']
-    bindings: ['alt+shift+v']
-
   # Focus the workspace that last had focus.
   - commands: ['focus --recent-workspace']
     bindings: ['alt+d']
