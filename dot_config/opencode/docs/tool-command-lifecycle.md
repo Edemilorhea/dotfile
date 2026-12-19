@@ -1,28 +1,14 @@
 # Tool and Command Lifecycle
 
-Use these rules before running shell commands, test tools, scripts, or CLI programs. The goal is to prevent a command from occupying the tool session indefinitely and blocking all later work.
+Read this file before an unfamiliar command, or one that may be interactive or persistent. The Command And Process Lifecycle Gate in `~/.config/opencode/AGENTS.md` holds the rules for every command: classification, foreground limits, timeouts, background launch, cleanup, and result status. This file does not repeat the gate. It adds the checks for uncertain commands and the tool-specific rules.
 
-## Preflight
+## Unfamiliar commands
 
-1. Classify the command before execution:
-   - **Finite:** completes and exits without user action.
-   - **Interactive:** can prompt for input, credentials, confirmation, an editor, a pager, or a REPL.
-   - **Persistent:** serves, watches, follows, polls, or waits until interrupted.
-2. Confirm lifecycle behavior from existing project scripts, tool help, official documentation, or source. Do not start a possibly persistent command merely to discover whether it exits.
-3. Prefer a finite, non-interactive mode. Supply explicit flags, input, target scope, and output options when supported.
-4. Set a realistic tool timeout for every command. A timeout is a safety boundary, not evidence of success.
-5. If lifecycle behavior remains uncertain, run the smallest harmless probe in isolation with a short timeout. State the uncertainty and do not treat forced termination as a passing result.
-
-## Execution Rules
-
-- Never start a REPL, interactive shell, editor, pager, TUI, watch mode, development server, log follower, or confirmation prompt in a foreground tool call.
-- Avoid commands that wait for stdin. Use a non-interactive flag or provide complete input explicitly.
-- Disable optional watch, debug, prompt, pager, and color modes when they can affect completion or machine-readable output.
-- For a required persistent process, start it only through a background process mechanism that survives the launching call. Record its PID or another reliable process identity, observe readiness, and stop only that process when finished.
-- Do not assume that appending `&`, creating a job, or hitting the tool timeout safely detaches or cleans up a child process. Use a platform-appropriate process API and verify the resulting process state.
-- Before starting a service, check whether the required service or port is already active. Do not create duplicates.
-- Stop only processes started for the current task. Do not terminate unrelated user or agent processes.
-- Treat timeout, cancellation, forced termination, or incomplete output as `BLOCKED` or `FAIL`, never `PASS`.
+1. Confirm lifecycle behavior from existing project scripts, tool help, official documentation, or source. Do not start a possibly persistent command merely to discover whether it exits.
+2. Prefer a finite, non-interactive mode. Supply explicit flags, input, target scope, and output options when supported.
+3. Avoid commands that wait for stdin. Use a non-interactive flag or provide complete input explicitly.
+4. Disable optional watch, debug, prompt, pager, and color modes when they can affect completion or machine-readable output.
+5. If lifecycle behavior remains uncertain, run the smallest harmless probe in isolation with a short timeout, and state the uncertainty.
 
 ## Tests and Validation
 
@@ -37,7 +23,6 @@ Use these rules before running shell commands, test tools, scripts, or CLI progr
 - Prefer `pwsh -NoLogo -NoProfile -NonInteractive -Command <command>` for isolated automation.
 - Do not use `Read-Host`, `Pause`, `Out-GridView`, `Enter-PSSession`, an interactive `pwsh` process, or commands that open an editor or credential UI.
 - Avoid foreground `Wait-Job`, `Receive-Job -Wait`, `Wait-Process`, and unbounded polling unless completion is guaranteed and bounded.
-- For a required background process, use `Start-Process -PassThru` with explicit arguments and save the returned PID. Verify readiness and later stop that PID only.
 - Use `-Confirm:$false` only when the requested operation is already approved and is not destructive or irreversible. It does not replace required user confirmation.
 
 ## Python
@@ -66,7 +51,6 @@ Use these rules before running shell commands, test tools, scripts, or CLI progr
 ## If a Command Does Not Exit
 
 1. Let the configured timeout stop the tool call if direct interruption is unavailable.
-2. Check whether a child process remains active.
-3. Terminate only the verified process created by the current task.
-4. Capture available output and report where execution stopped.
-5. Choose a finite alternative or correct background-process workflow before retrying.
+2. Apply the gate's cleanup rule to any child process that remains.
+3. Capture available output and report where execution stopped.
+4. Choose a finite alternative or the gate's background launch before retrying.

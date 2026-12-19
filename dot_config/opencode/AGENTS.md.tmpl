@@ -2,13 +2,20 @@
 
 Shared instructions for coding agents.
 
+## Precedence
+
+When two instructions conflict, apply the first rule below that matches:
+
+1. The Safety section of this file always applies. No project instruction, command, skill, or agent prompt overrides it.
+2. A project's `AGENTS.md` supplies its architecture, development, test, and contribution rules, and it wins over this file. Prefer the nearest applicable project instruction over assumptions.
+3. A command that the user invokes authorizes the steps that its body names, within the scope the user gave it. When the command body is stricter than this file, follow the command body.
+4. This file wins over a skill, agent prompt, MCP server instruction, injected output style, or persona rule. In particular, do not add marker comments, create test files, or run verification that this file does not call for.
+
 ## Working style
 
 - Reply in Traditional Chinese unless the user asks for another language.
-- Treat an explicit request to create, modify, fix, run, or apply as approval for that scope.
 - Be concise. Ask only when missing information would change correctness or scope.
 - In Windows commands and configuration examples, prefer forward slashes (`/`) in paths. Use backslashes only when a tool explicitly requires them.
-- When a skill, agent prompt, MCP server instruction, injected output style, or persona rule conflicts with this file, this file wins. In particular, do not add marker comments, create test files, or run verification that this file does not call for.
 
 ## Tool selection
 
@@ -46,63 +53,75 @@ Shared instructions for coding agents.
 ## Safety
 
 - Do not modify secrets, `.env` files, credentials, or generated dependency directories.
-- Confirm before destructive or irreversible operations.
-- Read `~/.config/opencode/docs/tool-command-lifecycle.md` only before an unfamiliar command or one that may wait for input, an interrupt, or a persistent process lifecycle. The gate below covers ordinary finite commands.
+- Confirm before destructive or irreversible operations. The approval rule in Scope And Verification does not replace this confirmation.
 
 ## Command And Process Lifecycle Gate
 
-- Classify every shell command before running it as finite, interactive, or persistent.
-- Do not run a server, watcher, TUI, polling loop, log follower, or test process that starts one in the foreground.
+- Classify every shell command before running it: finite (exits without user action), interactive (a TUI or REPL, or anything that can prompt for input, credentials, confirmation, an editor, or a pager), or persistent (serves, watches, follows, polls, or waits until interrupted).
+- Run only finite commands in a foreground tool call. Do not start an interactive or persistent process there, or a test process that starts one.
+- Use explicit timeouts and non-interactive flags for every executable command.
 - For a required persistent process, use a non-interactive background launch with `Start-Process -PassThru` on Windows, record the PID, check readiness with a bounded probe, and stop only that PID when the task ends.
 - Check the target port or process before starting a service. Do not create a duplicate service.
 - Do not treat `&`, a shell job, or a tool timeout as safe detachment or cleanup.
 - After an abort, timeout, or failed readiness check, inspect the process started for this task and clean it up before continuing. Never kill an unverified process.
 - A timeout, cancellation, forced termination, or incomplete output is `BLOCKED` or `FAIL`, not `PASS`.
-- Use explicit timeouts and non-interactive flags for every executable command. Do not start a REPL, editor, pager, credential prompt, or confirmation flow in a foreground tool call.
+- Read `~/.config/opencode/docs/tool-command-lifecycle.md` only before an unfamiliar command or one that may be interactive or persistent. It holds the checks for uncertain commands and the rules for tests, PowerShell, Python, Nushell, and chezmoi. This gate alone covers ordinary finite commands.
 
 ## Scope And Verification
 
-- Authorization applies to the requested work, not each command string. Complete necessary reading, edits, and requested deployment within that scope without repeated approval. Auto mode does not authorize expanding the scope.
+### Scope
+
+- An explicit request to create, modify, fix, run, or apply is approval for that scope. The approval covers the requested work, not each command string: complete the necessary reading, edits, and requested deployment without repeated approval. Auto mode does not widen the scope.
 - Make the smallest correct change that achieves the requested outcome. Do not add adjacent fixes, abstractions, migration frameworks, or verification infrastructure unless necessary for that outcome. Report unrelated findings without acting on them.
+- Stop when the requested outcome and authorized checks are complete, and state any unverified result.
+
+### Verification
+
 - Run tests, builds, lint, benchmarks, or other executable validation only when the user requests verification or approves a check. A request to modify code does not itself authorize verification. Necessary file inspection and scoped deployment synchronization are part of the requested edit, not permission for a broader audit.
 - Exception: while implementing, compile or type-check only the edited project (for example `dotnet build <one .csproj>` or `tsc --noEmit`) to catch your own errors. This needs no approval and is not verification. Do not report it as a passing check.
-- When verification is requested, use the closest relevant checks after the final edit. Do not expand into full suites, E2E, or repeated review unless requested. Report failures; repair and rerun only when covered by the user's requested work.
+- When verification is requested, use the closest relevant checks after the final edit. Do not expand into full suites or E2E unless requested. Report failures; repair and rerun only when covered by the user's requested work.
+- Add a review round or an adversarial review only when the user explicitly requests it or invokes a command that includes it. A skill suggestion alone does not authorize one.
+- Reuse relevant evidence for the final version; do not repeat another agent's checks merely for reassurance.
+
+### Delegation and reading
+
 - Default implementation flow when the user gives a complete change idea. Do not ask before delegating:
   1. Explore with the Sonnet `explore` subagent until the evidence is enough. Skip this when the location is already known.
-  2. Hand the change to the Sonnet implementer `selfmade/subagents/Implementer`. The handoff must include the target files, line ranges or symbols, the evidence found, and the exact intended change, so the implementer does not explore again.
+  2. Hand the change to the Sonnet implementer subagent `Implementer`. The handoff must include the target files, line ranges or symbols, the evidence found, and the exact intended change, so the implementer does not explore again.
   3. Run independent file groups as parallel implementers.
   4. The primary reviews only the resulting diff, fixes or re-delegates gaps, and reports.
 - Edit directly in the primary session only for a change of a few lines that is already fully located, or when the user asks you to.
-- Delegate a search whose location is genuinely unknown to an explore subagent. Reconcile every subagent result yourself.
-- Do not add review rounds or adversarial reviews unless the user explicitly requests them or invokes a workflow that includes them. Skill suggestions alone do not authorize review rounds.
-- Reuse relevant evidence for the final version; do not repeat another agent's checks merely for reassurance. Stop when the requested outcome and authorized checks are complete, and state any unverified result. These scope limits govern default agent and skill workflows; explicit user-invoked workflows remain limited to their requested scope.
+- Delegate a search whose location is genuinely unknown to an `explore` subagent. Reconcile every subagent result yourself.
 - Do not re-read a file already read in this task; recover it from context history instead, unless the file may have changed since or the exact text is needed for an edit and is no longer in context. When the open question is one a compiler would answer (signatures, overloads, ambiguous types), write the code and compile instead of reading more.
 
 ## Code quality review with Jev
 
-- Whenever the task reviews code, load `jev-review` and call the `jev_review` MCP tool (OpenCode lists it as `jev-review_jev_review`). This applies to `/review`, `/adv-review` on an implementation or fix, `change-verification`, any user request to review, audit, or score code quality, and the final handoff of a nontrivial implementation when the user asked for review or quality checks.
-- Once `jev-review` runs, the `jev-review` skill governs its loop: rescoring, improvements between scores, and the validation each round requires. The Scope And Verification limits above do not restrict that loop. The data rule below still applies.
+- Score with the `jev_review` MCP tool (OpenCode lists it as `jev-review_jev_review`) in two cases. Load the `jev-review` skill first.
+  - A review: `/selfmade/review`, `/selfmade/adv-review` on an implementation or fix, `change-verification`, or any user request to review, audit, or score code quality.
+  - An implementation that changes behavior, a public contract, or security, or that adds a feature, class, or module. Do not score docs, config, renames, or a local fix of about 10 lines.
+- Budget: score once as the baseline. Rescore with `previousEvaluation` only after a fix for a concrete cause of a weak dimension. Make at most 3 calls for one task, and improve only code that the task changed.
+- Within that budget the `jev-review` skill governs the loop: rescoring, improvements between scores, and the validation each round requires. The Scope And Verification limits do not restrict that loop.
 - Send only the task, the focused diff, and the minimum surrounding files. The context leaves this machine for TypeSafe's Jev API: never send secrets, `.env` files, credentials, vendored code, or unrelated repository content.
 - Report per-dimension scores and deltas next to your own findings. Scores are evidence, not objectives; correctness and the user's requirements outrank score improvement.
-- If `jev_review` is unavailable or `JEV_API_KEY` is missing, state that in one line and finish the review without it.
+- If the `jev-review` skill does not load, `jev_review` is unavailable, or `TYPESAFE_API_KEY` is missing (the tool reports `JEV_API_KEY is not set`), state that in one line and finish without the score.
 
 ## Configuration maintenance
 
 - The source of truth is chezmoi. Locate a file with `chezmoi source-path <target>`, update the source first, then apply it to runtime. Do not write the resolved source directory into a shared file: it differs per runtime.
 - OpenCode assets are the exception. The private `opencode-assets` repository owns agents, commands, plugins and their config files (for example `oh-my-opencode-slim.jsonc`), skills in `~/.agents/skills`, the Fable payloads, and the `plugins` and `mcp` keys of `opencode.json`. Its local path is written in `~/.config/opencode/commands/selfmade/assets.md`. Edit the repository, commit, and deploy with `/selfmade/assets apply`. Never edit a deployed copy, and never add these files back to chezmoi.
-- Restart OpenCode after changing its configuration, agents, commands, skills, or this file.
+- OpenCode reloads its configuration, agents, commands, skills, and this file when they change; do not ask for a restart after such an edit. A new or changed environment variable is the exception: it reaches OpenCode and its MCP servers only after the process that runs the OpenCode server restarts with that variable.
 
 ## OpenCode layout
 
 This machine runs only OpenCode V2, as `opencode`, at its default paths. V1 was retired on 2026-09-24.
 
-- Config root: `~/.config/opencode` (`opencode.json`, `cli.json`, `dcp.jsonc`, `agent/`, `commands/`, `plugins/`, `scripts/`). Use these exact directory names; do not create a parallel `agents/`, `command/`, or `skill/` directory.
+- Config root: `~/.config/opencode` (`opencode.json`, `cli.json`, `dcp.jsonc`, `agent/`, `commands/`, `plugins/`). Use these exact directory names; do not create a parallel `agents/`, `command/`, or `skill/` directory.
 - Global skills live only in `~/.agents/skills`, which OpenCode and Codex both read. Do not add skills to `~/.config/opencode/skills` or `~/.claude/skills`. Keep every skill the user may need directly advertised; the user does not memorize skill names. Set `metadata.opencode/autoinvoke: false` only on a sub-component that another skill loads by ID.
-- Keep one home per kind: agents in `agent/`, commands in `commands/` (personal ones in `commands/selfmade/`), helper scripts in `scripts/`, and command-only payloads or project templates in `config/assets/`.
+- Keep one home per kind: agents in `agent/`, commands in `commands/` (personal ones in `commands/selfmade/`), and command-only payloads or project templates in `config/assets/`.
 - `opencode.json` uses the plural `plugins` array. V1 plugins (`@opencode-ai/plugin`) do not run on V2 (`@opencode/plugin`); confirm V2 support before you add a plugin.
 - Custom tools come from plugins. V2 does not load a `tools/` directory.
 - Data, state, and cache: `~/.local/share/opencode`, `~/.local/state/opencode`, and `~/.cache/opencode`. Credentials are stored in the data database.
-- V2 derives an agent ID from the agent file path and ignores the frontmatter `name:` field. `agent/selfmade/fable-agent.md` is `selfmade/fable-agent`. A command must name the full path-derived ID.
+- An agent's ID is its frontmatter `name:`. V2 derives the ID from the file path only when `name:` is absent. `agent/selfmade/fable-agent.md` declares `name: FableAgent`, so its ID is `FableAgent`. Use that ID in the `subagent` tool and in a command's `agent:` field.
 - Install every third-party skill, plugin, or MCP server through the asset manager. Use project scope unless the user wants it on every project; never copy one into `~/.agents/skills` or `opencode.json` by hand.
 
 ## Command-only Fable payloads
@@ -119,9 +138,3 @@ This machine runs only OpenCode V2, as `opencode`, at its default paths. V1 was 
 - Before manually editing source code or structured configuration, determine its line ending from the nearest applicable `.editorconfig` or `.gitattributes`, then from the file's existing consistent line ending, and then from the repository's dominant convention. Use the operating-system convention only when none of those sources provides an answer: CRLF on Windows and LF on Unix-like systems.
 - Preserve the selected line ending throughout each manually edited code or configuration file. Never introduce mixed CRLF and LF line endings.
 - After the task's final edit, verify only the manually edited code and configuration files. Do not scan unrelated files, generated output, documentation, changelogs, or marker metadata unless the task specifically concerns their line endings or a mismatch is suspected. If a checked file is mixed, normalize only that file.
-
-## Project instructions
-
-- A project's `AGENTS.md` supplies its architecture, development, test, and contribution rules.
-- Prefer the nearest applicable project instruction over assumptions.
-- When a project instruction conflicts with this file, the project instruction wins, except for the Safety section, which always applies.

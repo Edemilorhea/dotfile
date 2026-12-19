@@ -7,6 +7,23 @@
 - Platform: Linux x64
 - Scope: `AGENTS.md.tmpl`
 - Summary: Tool selection gains one rule: ideas and unstarted side projects go to the global `sideproject` Plane MCP; the current project's work items go to `plane`. Pairs with opencode-assets 71e78f3, which renamed the global Plane MCP key from `plane` to `sideproject` and added `plane-sideproject-off`.
+## 2026-12-19T11:14:13+08:00 - Correct and regroup the global AGENTS.md rules
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: Windows x64
+- Scope: `AGENTS.md.tmpl`, `docs/tool-command-lifecycle.md`
+- Summary: Fixed rules that no longer matched OpenCode V2 (v2.6.4) and merged rules that were stated several times. Agent IDs are now the frontmatter `name:` (`Implementer`, not `selfmade/subagents/Implementer`). One Precedence section replaces four separate precedence clauses and adds user-invoked commands. Safety states that the approval rule does not replace confirmation of destructive operations. Scope And Verification is split into Scope, Verification, and Delegation and reading. The Jev section gains the scoring threshold, a 3-call budget, and a fallback for a skill that does not load. The lifecycle doc keeps only the checks for uncertain commands and the tool-specific sections.
+- Important records:
+  - Agent ID evidence: https://opencode.ai/docs/agents/ and `opencode api get /api/agent`, which lists no `selfmade/...` ID. The `subagent` tool rejected `selfmade/subagents/Implementer` as an unknown agent on 2026-12-18.
+  - The Jev threshold and budget were copied from `Implementer.md` in opencode-assets. That repository's 2026-12-16 changelog says they live in this file, but `origin/main` had no such text. Another machine may hold an unpushed version; expect a merge conflict in the Jev section.
+  - "Restart OpenCode after changing its configuration" was replaced: V2 reloads configuration, agents, commands, skills, and `AGENTS.md` live. A new environment variable still needs a restart of the process that runs the server.
+  - Removed `scripts/` from the config root list and the "one home per kind" rule; the directory does not exist.
+  - Not changed by the owner's decision: a project `AGENTS.md` may still override every section except Safety, including the Lifecycle Gate.
+  - The matching command and agent files changed in opencode-assets commit `7847ddb`.
+- Portability: No paths or machine values. The environment-variable rule does not name the process manager, which differs per machine.
+- Chezmoi: Edited two existing managed sources and applied only those two targets.
+- Verification: Both targets are byte-identical to their sources and LF-only. The running session received the new `AGENTS.md` without a restart. `jev_review` scored the file three times: baseline 4.7 to 6.9 (mean 5.25 over 12 dimensions), final 7.1 to 7.8 (mean 7.45 over 11 dimensions, confidence 0.49 to 0.61). The final call did not score cognitive complexity (6.9 in the second call). No command or agent was run to test the rules.
 
 ## 2026-12-09T12:55:00+08:00 - Add Grok omniroute model
 
