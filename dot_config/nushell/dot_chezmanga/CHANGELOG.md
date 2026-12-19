@@ -260,3 +260,14 @@
 - Portability: The path comes from `$nu.home-dir` and assumes the default source dir `~/.local/share/chezmoi`. The stamp file is `~/.cache/chezmoi-fetch-stamp`.
 - Chezmoi: Already managed; updated source and applied the single target.
 - Verification: Not run; Nushell is not installed on this machine. Only the edit was inspected.
+
+## 2026-12-20T02:56:20+08:00 - Add pimg for clipboard images over SSH
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64 (authored remotely; runs on Windows)
+- Scope: `modules/commands.nu`
+- Summary: `pimg [...args]` runs `~/Documents/PowerShell/Scripts/paste-image-over-ssh.ps1` with `pwsh -STA`, which uploads the Windows clipboard image to the OpenCode server and puts the remote path on the clipboard.
+- Portability: The script is managed under the PowerShell scope; `pimg` prints a hint when it is missing.
+- Chezmoi: Updated managed source.
+- Verification: Not verified; `nu` is not installed on this machine.

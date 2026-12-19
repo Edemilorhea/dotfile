@@ -75,3 +75,10 @@ def --wrapped oca [action?: string@"nu-complete oca action", ...rest] {
     let args = if $action == null { $rest } else { [$action ...$rest] }
     ^pwsh -NoProfile -File $script ...$args
 }
+
+# OpenCode over ssh 讀的是伺服器剪貼簿：pimg 把 Windows 剪貼簿圖片上傳到伺服器，並把路徑放回剪貼簿（腳本由 PowerShell profile 一起管理）
+def --wrapped pimg [...rest] {
+    let script = ($nu.home-dir | path join "Documents" "PowerShell" "Scripts" "paste-image-over-ssh.ps1")
+    if not ($script | path exists) { print $"? 找不到 ($script)：請先 chezmoi apply"; return }
+    ^pwsh -NoProfile -STA -File $script ...$rest
+}

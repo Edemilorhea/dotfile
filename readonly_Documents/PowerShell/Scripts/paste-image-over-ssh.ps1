@@ -1,9 +1,11 @@
 # OpenCode over ssh reads the server's clipboard, so a Windows clipboard image cannot be pasted.
 # This script uploads the clipboard image to the server and copies the remote path to the clipboard.
-# Run it with the `pimg` function in the PowerShell profile; after it finishes, paste the path into OpenCode with Ctrl+Shift+V.
+# `pimg` (PowerShell profile / Nushell) copies the path; with -Paste (PowerToys Alt+Shift+V,
+# run: pwsh.exe -NoProfile -STA -WindowStyle Hidden -File <this script> -Paste) it also pastes the path into the focused terminal and restores the image.
 param(
-    [Parameter(Mandatory)][string]$Target,
-    [string]$RemoteDir = '/tmp/opencode'
+    [string]$Target = 'root@76.13.195.120',
+    [string]$RemoteDir = '/tmp/opencode',
+    [switch]$Paste
 )
 
 $ErrorActionPreference = 'Stop'
@@ -37,9 +39,25 @@ try {
     scp.exe -q -o BatchMode=yes -o ConnectTimeout=10 $local "${Target}:${remote}"
     if ($LASTEXITCODE -ne 0) { throw "scp failed (exit $LASTEXITCODE)" }
 
-    [System.Windows.Forms.Clipboard]::SetText($remote)
-    Write-Log "uploaded $remote"
-    Write-Host "Copied $remote. Paste it in OpenCode with Ctrl+Shift+V"
+    if ($Paste) {
+        Add-Type -Namespace Win32 -Name Keys -MemberDefinition '[DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vKey);'
+        $deadline = (Get-Date).AddSeconds(2)
+        while ((Get-Date) -lt $deadline) {
+            $down = 0x12, 0x10, 0x11, 0x5B | Where-Object { [Win32.Keys]::GetAsyncKeyState($_) -band 0x8000 }
+            if (-not $down) { break }
+            Start-Sleep -Milliseconds 20
+        }
+        [System.Windows.Forms.Clipboard]::SetText($remote)
+        [System.Windows.Forms.SendKeys]::SendWait('^+v')
+        Start-Sleep -Milliseconds 300
+        [System.Windows.Forms.Clipboard]::SetImage($image)
+        Write-Log "pasted $remote"
+    }
+    else {
+        [System.Windows.Forms.Clipboard]::SetText($remote)
+        Write-Log "uploaded $remote"
+        Write-Host "Copied $remote. Paste it in OpenCode with Ctrl+Shift+V"
+    }
 }
 catch {
     Write-Log "ERROR: $($_.Exception.Message)"

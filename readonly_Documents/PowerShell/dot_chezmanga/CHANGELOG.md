@@ -68,3 +68,16 @@
 - Portability: Default target is a literal; pass `-Target` for another host.
 - Chezmoi: Moved the script from `.glzr/glazewm/scripts/` and updated the managed profile.
 - Verification: PowerShell parser reports no errors. Not run on Windows.
+
+## 2026-12-20T02:56:20+08:00 - pimg: PowerToys hotkey mode
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64 (authored remotely; runs on Windows)
+- Scope: `Scripts/paste-image-over-ssh.ps1`, `Microsoft.PowerShell_profile.ps1`
+- Summary: The script owns the default target and gains `-Paste`: after the upload it waits for the hotkey modifiers to be released, pastes the remote path with Ctrl+Shift+V, and restores the image. `pimg` forwards its arguments. Nushell has a matching `pimg`.
+- Important records:
+  - Hotkey is set by hand in PowerToys Keyboard Manager on each machine (PowerToys rewrites its own settings, so chezmoi does not manage it): Alt+Shift+V runs `pwsh.exe -NoProfile -STA -WindowStyle Hidden -File %USERPROFILE%\Documents\PowerShell\Scripts\paste-image-over-ssh.ps1 -Paste`.
+- Portability: Default target `root@76.13.195.120`; pass `-Target` to override.
+- Chezmoi: Updated managed sources.
+- Verification: PowerShell parser reports no errors. Not run on Windows.

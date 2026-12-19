@@ -145,8 +145,7 @@ function ocRider { opencode --port 4096 }
 
 # OpenCode over ssh 讀的是伺服器剪貼簿：pimg 把 Windows 剪貼簿圖片上傳到伺服器，並把路徑放回剪貼簿
 function pimg {
-    param([string]$Target = 'root@76.13.195.120')
-    pwsh -NoProfile -STA -File (Join-Path $PSScriptRoot 'Scripts/paste-image-over-ssh.ps1') -Target $Target
+    pwsh -NoProfile -STA -File (Join-Path $PSScriptRoot 'Scripts/paste-image-over-ssh.ps1') @args
 }
 
 # chezmoi：開 shell 時在背景 fetch（10 分鐘最多一次），遠端有新 commit 就提示，不自動套用
