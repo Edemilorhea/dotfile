@@ -81,3 +81,17 @@
 - Portability: Default target `root@76.13.195.120`; pass `-Target` to override.
 - Chezmoi: Updated managed sources.
 - Verification: PowerShell parser reports no errors. Not run on Windows.
+
+## 2026-12-20T03:05:00+08:00 - pimg: auto-detect the SSH target
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64 (authored remotely; runs on Windows)
+- Scope: `Scripts/paste-image-over-ssh.ps1`
+- Summary: The upload target is now resolved per run: `-Target`, else the newest `ssh.exe` under the foreground window, else the newest `ssh.exe` system-wide, else `root@76.13.195.120`. The detected ssh command line is reused (keeps `-p -i -J -F -l -o -c -m`, drops forwardings and the remote command), and the upload is one `ssh ... "mkdir -p ... && cat > ..."` with the PNG on stdin.
+- Important records:
+  - Several ssh sessions inside one terminal window (tabs, splits, psmux panes) cannot be told apart; the newest one wins. A reverse-tunnel clipboard bridge was discussed as the full fix.
+  - Each run logs `target: <source> <args>` to `%LOCALAPPDATA%/paste-image-over-ssh/paste-image.log`.
+- Portability: No new paths.
+- Chezmoi: Updated managed source.
+- Verification: PowerShell parser reports no errors. Not run on Windows.
