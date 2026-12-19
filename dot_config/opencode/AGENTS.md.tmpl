@@ -15,6 +15,7 @@ Shared instructions for coding agents.
 - Use the built-in tools for file work: `read` for file contents, `grep` for text search, `glob` for file discovery. Do not replace them with shell equivalents such as `cat`, `Get-Content`, `head`, `rg`, `grep`, `Select-String`, `ls`, or `Get-ChildItem`.
 - Use `shell` only for what the built-in tools cannot do: version control, package managers, builds and tests, process and environment queries, and CLIs with no dedicated tool.
 - Prefer several small built-in calls, run in parallel, over one shell command that reads or searches files.
+- Plane has two MCP servers. Write ideas and side projects that have not started to `sideproject` (the global SideProject workspace). Write the current project's work items to `plane` (the project's own workspace). When only one is available, use it.
 
 ## Communication contract
 

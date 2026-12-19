@@ -1,5 +1,13 @@
 # OpenCode Chezmoi Changelog
 
+## 2026-12-19 - Route Plane writes between sideproject and plane
+
+- Status: Completed
+- Machine: linux (root)
+- Platform: Linux x64
+- Scope: `AGENTS.md.tmpl`
+- Summary: Tool selection gains one rule: ideas and unstarted side projects go to the global `sideproject` Plane MCP; the current project's work items go to `plane`. Pairs with opencode-assets 71e78f3, which renamed the global Plane MCP key from `plane` to `sideproject` and added `plane-sideproject-off`.
+
 ## 2026-12-09T12:55:00+08:00 - Add Grok omniroute model
 
 - Status: Completed

@@ -20,6 +20,18 @@ export SUDO_EDITOR="nvim"
 
 # alias: 編輯系統檔案用 sudoedit（安全），用你的 nvim + 插件
 alias svi='sudoedit'
+alias cls='clear'
+
+# alias: ls 系列，有 eza 就用 eza，沒有就退回 ls
+if command -v eza &>/dev/null; then
+  alias ls='eza -a --icons --group-directories-first'
+  alias ll='eza -la --icons --group-directories-first --git'
+  alias la='eza -la --icons --group-directories-first'
+  alias ld='eza -aD --icons'            # 只看資料夾（含隱藏）
+  alias lt='eza -aT --level=2 --icons'  # 樹狀展開 2 層（含隱藏）
+else
+  alias ls='ls -A --color=auto'
+fi
 
 # ================================
 # PATH - 系統層級
