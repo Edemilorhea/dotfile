@@ -1620,3 +1620,16 @@
 - Portability: The values describe the OmniRoute combos, not the machine. A machine whose `omnirouteBaseURL` points to a different OmniRoute instance must report the same limits.
 - Chezmoi: Updated the managed source and applied only `opencode.json` and this changelog.
 - Verification: Scoped apply and `chezmoi status` only. The rendered file contains six `"context": 872000` entries. No session was run after an OpenCode restart.
+
+## 2026-12-19T15:05:03+08:00 - Delegate more code changes to Implementer
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64
+- Scope: `AGENTS.md`
+- Summary: The default implementation flow now covers every code change, including changes the agent derives while investigating. The primary edits directly only on user request or for a single-file, about-10-line, non-logic change (configuration, documentation, version number, comment); everything else goes to `Implementer` (Sonnet).
+- Important records:
+  - The old "a few lines that is already fully located" exception let the primary skip `Implementer` for most changes.
+- Portability: Platform-neutral text.
+- Chezmoi: Updated the existing managed source and applied the target.
+- Verification: Not verified; observe delegation behavior in later sessions.

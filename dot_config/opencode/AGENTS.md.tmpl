@@ -85,12 +85,12 @@ When two instructions conflict, apply the first rule below that matches:
 
 ### Delegation and reading
 
-- Default implementation flow when the user gives a complete change idea. Do not ask before delegating:
+- Default implementation flow for every code change, whether the user gave the change idea or you derived it while investigating. Do not ask before delegating:
   1. Explore with the Sonnet `explore` subagent until the evidence is enough. Skip this when the location is already known.
   2. Hand the change to the Sonnet implementer subagent `Implementer`. The handoff must include the target files, line ranges or symbols, the evidence found, and the exact intended change, so the implementer does not explore again.
   3. Run independent file groups as parallel implementers.
   4. The primary reviews only the resulting diff, fixes or re-delegates gaps, and reports.
-- Edit directly in the primary session only for a change of a few lines that is already fully located, or when the user asks you to.
+- Edit directly in the primary session only when the user asks you to, or when the change meets all of these conditions: it touches one file, it is about 10 lines or fewer, and it is not program logic (configuration, documentation, a version number, or a comment). Delegate every other change to `Implementer`, even when you already know the exact location.
 - Delegate a search whose location is genuinely unknown to an `explore` subagent. Reconcile every subagent result yourself.
 - Do not re-read a file already read in this task; recover it from context history instead, unless the file may have changed since or the exact text is needed for an edit and is no longer in context. When the open question is one a compiler would answer (signatures, overloads, ambiguous types), write the code and compile instead of reading more.
 
