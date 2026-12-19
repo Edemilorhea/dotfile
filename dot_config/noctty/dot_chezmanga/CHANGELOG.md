@@ -101,3 +101,17 @@
 - Portability: Platform-neutral setting; no paths.
 - Chezmoi: Updated the existing managed source.
 - Verification: Not verified by the agent; needs noctty reload and an SSH paste test.
+
+## 2026-12-19T15:03:17+08:00 - Send CSI u for Shift+Enter
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64 (edited remotely; noctty runs on Windows)
+- Scope: `config.ghostty`
+- Summary: Added `keybind = shift+enter=text:\x1b[13;2u`, so Shift+Enter reaches tmux as a CSI u key and OpenCode inserts a newline instead of submitting.
+- Important records:
+  - tmux commit b0598b8 dropped `bind -n S-Enter send-keys C-j` (OpenCode treats C-j as submit) and switched to `extended-keys-format csi-u`, which needs the terminal to send the CSI u sequence.
+  - The binding had existed only in a deployed copy and never reached the chezmoi source, so `chezmoi apply` removed it.
+- Portability: Platform-neutral setting; no paths.
+- Chezmoi: Updated the existing managed source.
+- Verification: Not verified; needs a noctty reload and a Shift+Enter test in OpenCode inside tmux.

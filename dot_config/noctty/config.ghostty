@@ -68,6 +68,8 @@ keybind = ctrl+h=csi:104;5u
 # Let the shell receive Shift+Home/End for line selection instead of scrolling.
 keybind = shift+home=unbind
 keybind = shift+end=unbind
+# Shift+Enter: send the CSI u sequence. tmux (extended-keys csi-u) forwards it to OpenCode as a newline.
+keybind = shift+enter=text:\x1b[13;2u
 # Ctrl+V: send Ctrl+Alt+F12 as a marker key, then paste the clipboard.
 # psmux binds the marker and forwards Ctrl+V to OpenCode for an image-only clipboard.
 # Outside psmux nothing binds the marker, so text pastes once.
