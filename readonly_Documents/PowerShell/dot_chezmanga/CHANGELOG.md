@@ -95,3 +95,17 @@
 - Portability: No new paths.
 - Chezmoi: Updated managed source.
 - Verification: PowerShell parser reports no errors. Not run on Windows.
+
+## 2026-12-21T01:02:35+08:00 - pimg: refuse to guess among several ssh sessions
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `Scripts/paste-image-over-ssh.ps1`
+- Summary: When the foreground window has no `ssh.exe` beneath it, the script no longer falls back to the newest `ssh.exe`. It uses the only running ssh session (`only-ssh`), errors with the Hand sound when several are running, and uses the default host when none is running.
+- Important records:
+  - Each run that misses the foreground check logs `foreground: pid=... name=... ssh-count=...` to diagnose why the foreground match failed (ssh outside the terminal's process tree vs. the script stealing focus).
+  - Parsed ssh arguments are kept in a `List[object]` so a single session's argument array is not unrolled into a string.
+- Portability: No new paths.
+- Chezmoi: Edited the target, then re-added it to the managed source.
+- Verification: PowerShell parser reports no errors; LF line endings. Hotkey behavior not yet tested.
