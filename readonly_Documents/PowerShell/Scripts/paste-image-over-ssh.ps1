@@ -1,7 +1,7 @@
 # OpenCode over ssh reads the server's clipboard, so a Windows clipboard image cannot be pasted.
 # This script uploads the clipboard image to the server and copies the remote path to the clipboard.
 # The target host is auto-detected from the ssh.exe running in the foreground window (falls back to
-# the newest ssh.exe, then the default host); -Target overrides.
+# the only ssh.exe; errors if several are running; then the default host); -Target overrides.
 # `pimg` (PowerShell profile / Nushell) copies the path; with -Paste (PowerToys Alt+Shift+V,
 # run: pwsh.exe -NoProfile -STA -WindowStyle Hidden -File <this script> -Paste) it also pastes the path into the focused terminal and restores the image.
 param(
@@ -86,9 +86,17 @@ function Resolve-SshArgs {
             if ($a) { return @{ Source = 'foreground'; Args = $a } }
         }
     }
-    foreach ($c in ($ssh | Sort-Object CreationDate -Descending)) {
+    $fgName = ($procs | Where-Object { $_.ProcessId -eq $fgPid }).Name
+    Write-Log "foreground: pid=$fgPid name=$fgName ssh-count=$($ssh.Count)"
+
+    $parsed = [System.Collections.Generic.List[object]]::new()
+    foreach ($c in $ssh) {
         $a = Get-SshArgs $c.CommandLine
-        if ($a) { return @{ Source = 'newest-ssh'; Args = $a } }
+        if ($a) { $parsed.Add($a) }
+    }
+    if ($parsed.Count -eq 1) { return @{ Source = 'only-ssh'; Args = $parsed[0] } }
+    if ($parsed.Count -gt 1) {
+        throw "foreground '$fgName' (pid $fgPid) has no ssh; $($parsed.Count) ssh sessions running. Use -Target."
     }
     return @{ Source = 'default'; Args = @($DefaultTarget) }
 }

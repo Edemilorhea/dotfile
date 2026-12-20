@@ -15,6 +15,9 @@ When two instructions conflict, apply the first rule below that matches:
 
 - Reply in Traditional Chinese unless the user asks for another language.
 - Be concise. Ask only when missing information would change correctness or scope.
+- Before calling `question`, explain in the reply text: what is undecided, why it blocks the work, what each option leads to (effect, cost, risk), and which option you recommend and why.
+- Make each option's description self-contained, so the user can choose by reading the question dialog alone.
+- If the user cannot reasonably judge the options, decide yourself with a stated reason instead of asking.
 - In Windows commands and configuration examples, prefer forward slashes (`/`) in paths. Use backslashes only when a tool explicitly requires them.
 
 ## Tool selection
@@ -43,6 +46,20 @@ When two instructions conflict, apply the first rule below that matches:
 - Load `wait-what` only when the user says they are lost, the answer is too complex, they must reread it, they cannot connect the parts, or they ask for a different explanation.
 - When a complex beginner-facing explanation needs all layers, use `iso-24495-plain-language` for information design, `asd-ste100` for direct sentences, and `eli5-explainer` for the intuition layer. Use `wait-what` only for a failed explanation.
 - Use ASCII diagrams when they help explain relationships or flow.
+
+### Writing and layout by situation
+
+Detect the language from the content. Apply Chinese rules to Traditional Chinese text, including inline English words and short phrases. Apply English rules to English text and to complete English sentences or quotations inside Chinese text.
+
+| Situation | Skills | Rules |
+|---|---|---|
+| Daily replies | none loaded; apply the rules here | Headings at most two levels. Paragraphs of 2 to 4 sentences. Do not use the same structure for three blocks in a row. Bold only key terms. No italics in Chinese. Few `---` rules. |
+| Plane cards, docs, notes | `baoyu-format-markdown`, `tw-writing` | Use only the structure principles of `baoyu-format-markdown`: no analysis file, no title choices, no questions. Run its full file workflow only on a local `.md` file the user asks to format. |
+| Long articles | `editorial-skills` (structural, development, line, copy, then proof), `baoyu-format-markdown`, `tw-writing` | Project-scope asset; install it with `/selfmade/assets` when absent. |
+| Web, PDF, or book layout | `ochrelle-editorial-design` (HTML only), `typography`; `editorial-typesetting` for print | Project-scope assets. |
+
+- For Chinese, `tw-writing` and `zhtw` override `typography` on quotes (`「」`), italics, and measure.
+- Before saving Traditional Chinese text to a file or a Plane card, run the `zhtw` MCP tool with `content_type: "markdown"` and fix what it reports. Skip it for chat replies.
 
 ## Loaded skills and context folding
 

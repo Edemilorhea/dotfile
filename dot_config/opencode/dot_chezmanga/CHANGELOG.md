@@ -1,5 +1,32 @@
 # OpenCode Chezmoi Changelog
 
+## 2026-12-20T12:40:00+08:00 - Writing and layout rules by situation
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: Windows x64
+- Scope: `AGENTS.md.tmpl`
+- Summary: Communication skills gains a "Writing and layout by situation" section. Daily replies follow built-in layout rules; Plane cards and docs use `baoyu-format-markdown` structure principles and `tw-writing`; long articles add `editorial-skills`; web, PDF, and book layout use `ochrelle-editorial-design` and `typography`. Language is detected from content. Traditional Chinese text saved to a file or Plane card passes through the `zhtw` MCP first.
+- Important records:
+  - Cause: the owner found replies and Plane cards hard to read because content was packed into long blocks.
+  - `tw-writing`, `baoyu-format-markdown`, `typography`, and the `zhtw` MCP are global assets in opencode-assets. `editorial-skills` and `ochrelle-editorial-design` are project-scope assets in the `editorial` profile.
+- Portability: No paths or machine values.
+- Chezmoi: Edited one existing managed source and applied only that target.
+- Verification: Not run; rule text only. Scoped `chezmoi status` checked after apply.
+
+## 2026-12-20T10:58:49+08:00 - Explain the decision before calling question
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: Windows x64
+- Scope: `AGENTS.md.tmpl`
+- Summary: Working style gains three rules. Before calling `question`, the agent explains what is undecided, why it blocks, what each option leads to, and its recommendation. Each option description must stand alone in the dialog. When the user cannot reasonably judge the options, the agent decides with a stated reason instead of asking.
+- Important records:
+  - Cause: the owner received `question` dialogs with short options and no prior context, and could not tell which to pick. Existing rules required using `question` but never required explaining first.
+- Portability: No paths or machine values.
+- Chezmoi: Edited one existing managed source and applied only that target.
+- Verification: Not run; rule text only. Scoped `chezmoi status` checked after apply.
+
 ## 2026-12-19 - Route Plane writes between sideproject and plane
 
 - Status: Completed

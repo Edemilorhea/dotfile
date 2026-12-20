@@ -3,3 +3,5 @@
 **/.claude/settings.local.json
 # 個人專案指示，由 OpenCode plugin selfmade.agents-local 載入
 AGENTS.local.md
+# 只給自己看的本機檔案與資料夾，任何深度都適用（例：local_docs/、local_notes.md）
+local_*

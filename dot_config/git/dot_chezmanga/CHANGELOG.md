@@ -26,3 +26,15 @@
 - Portability: Pattern only; no machine-specific paths.
 - Chezmoi: Already managed; updated `dot_config/git/ignore`.
 - Verification: Scoped apply; `git check-ignore` result reported in task.
+## 2026-12-19T13:02:59+08:00 - Ignore local_* globally
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `ignore`
+- Summary: Added `local_*` to the global gitignore so files and folders whose name starts with `local_` stay out of every repo.
+- Important records:
+  - Files already tracked by a repo are not affected; they must be untracked with `git rm --cached` first.
+- Portability: Pattern only; no machine-specific paths.
+- Chezmoi: Already managed; updated `dot_config/git/ignore`.
+- Verification: Scoped apply; `git check-ignore` result reported in task.
