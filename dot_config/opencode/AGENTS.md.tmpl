@@ -18,6 +18,7 @@ When two instructions conflict, apply the first rule below that matches:
 - Before calling `question`, explain in the reply text: what is undecided, why it blocks the work, what each option leads to (effect, cost, risk), and which option you recommend and why.
 - Make each option's description self-contained, so the user can choose by reading the question dialog alone.
 - If the user cannot reasonably judge the options, decide yourself with a stated reason instead of asking.
+- In a project repository, files and folders whose name starts with `local_` (for example `local_docs/`, `local_notes.md`) are the user's private material. When the project has or will have such a path, make sure the project's `.gitignore` contains `local_*`; add the rule if it is missing.
 - In Windows commands and configuration examples, prefer forward slashes (`/`) in paths. Use backslashes only when a tool explicitly requires them.
 
 ## Tool selection

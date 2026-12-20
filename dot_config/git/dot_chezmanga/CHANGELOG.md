@@ -26,6 +26,7 @@
 - Portability: Pattern only; no machine-specific paths.
 - Chezmoi: Already managed; updated `dot_config/git/ignore`.
 - Verification: Scoped apply; `git check-ignore` result reported in task.
+
 ## 2026-12-19T13:02:59+08:00 - Ignore local_* globally
 
 - Status: Completed
@@ -38,3 +39,15 @@
 - Portability: Pattern only; no machine-specific paths.
 - Chezmoi: Already managed; updated `dot_config/git/ignore`.
 - Verification: Scoped apply; `git check-ignore` result reported in task.
+## 2026-12-21T01:05:26+08:00 - Revert global local_* ignore
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `ignore`
+- Summary: Removed `local_*` from the global gitignore. The 2026-12-19 entry misread the request: the owner wanted OpenCode to add `local_*` to each project's own `.gitignore`, not a machine-wide rule.
+- Important records:
+  - The rule now lives in `~/.config/opencode/AGENTS.md` (Working style).
+- Portability: Pattern only; no machine-specific paths.
+- Chezmoi: Already managed; updated `dot_config/git/ignore`.
+- Verification: Scoped apply and `chezmoi status`.

@@ -1,5 +1,18 @@
 # OpenCode Chezmoi Changelog
 
+## 2026-12-21T01:05:26+08:00 - Add local_* to project .gitignore
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: Windows x64
+- Scope: `AGENTS.md.tmpl`
+- Summary: Working style gains a rule: files and folders starting with `local_` in a project are the user's private material, and the agent makes sure the project's `.gitignore` contains `local_*`.
+- Important records:
+  - Replaces the 2026-12-19 global gitignore rule (`~/.config/git/ignore`), which misread the request and was reverted.
+- Portability: No paths or machine values.
+- Chezmoi: Edited one existing managed source and applied only that target.
+- Verification: Not run; rule text only. Scoped `chezmoi status` checked after apply.
+
 ## 2026-12-20T12:40:00+08:00 - Writing and layout rules by situation
 
 - Status: Completed
