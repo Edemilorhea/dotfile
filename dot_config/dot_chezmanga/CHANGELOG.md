@@ -22,7 +22,7 @@
 - Scope: `alacritty/`, `rio/`, `wezterm/`, `tabby/`, `zellij/`, `tuios/` (each with its own marker), plus `AppData/Local/tuios`, `.chezmoiignore.tmpl`, `run_once_before_windows_config_junctions.ps1.tmpl`, `run_onchange_after_set-rio-config-home.ps1.tmpl`
 - Summary: Removed the six configs from main after the programs were uninstalled; noctty and psmux remain the terminal and multiplexer.
 - Important records:
-  - The full configs and their child changelogs are preserved on branch `backup/removed-terminal-configs` (pushed to origin). Restore with `git checkout backup/removed-terminal-configs -- dot_config/<name>`.
+  - The full configs and their child changelogs are preserved on branch `backup/removed-terminal-configs`. Restore with `git checkout backup/removed-terminal-configs -- dot_config/<name>`.
   - Logged here because the child markers were removed with their directories.
   - Deployed targets under `~/.config/`, the `%APPDATA%` junctions, and `RIO_CONFIG_HOME` were left on this machine; chezmoi no longer manages them.
 - Portability: No new paths; removed Windows-only ignore rules and junction calls.
