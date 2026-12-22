@@ -1,5 +1,19 @@
 # Neovim Chezmoi Changelog
 
+## 2026-12-22T17:18:56+08:00 - Add an OpenCode floating terminal
+
+- Status: Partial
+- Machine: TC-TSENG
+- Platform: windows
+- Scope: `lua/plugins/ui.lua`
+- Summary: Added `<leader>ao` to open or reuse an OpenCode terminal per Git worktree via Snacks.
+- Important records:
+  - OpenCode starts on demand. Hiding the terminal keeps the process alive.
+  - Selection mentions remain disabled because the upstream plugin broadcasts them to connected clients.
+- Portability: Uses the current file's Git worktree and resolves `opencode` from PATH.
+- Chezmoi: Updated the managed source and applied the target.
+- Verification: Scoped source-to-target status was clean after apply. Neovim runtime not tested.
+
 ## 2026-12-11T23:42:55+08:00 - Enable Go language support
 
 - Status: Completed

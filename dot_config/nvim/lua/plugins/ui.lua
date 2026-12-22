@@ -79,7 +79,37 @@ return {
     {
         "folke/snacks.nvim",
         -- \sc 改為清除搜尋高亮（core/keymaps.lua），指令歷史仍可用 \:
-        keys = { { "<leader>sc", false } },
+        keys = {
+            { "<leader>sc", false },
+            {
+                "<leader>ao",
+                function()
+                    local file = vim.api.nvim_buf_get_name(0)
+                    local root = file ~= "" and vim.fs.root(file, ".git") or nil
+                    if not root then
+                        vim.notify("OpenCode terminal: no Git worktree for the current buffer", vim.log.levels.WARN)
+                        return
+                    end
+                    if vim.fn.executable("opencode") ~= 1 then
+                        vim.notify("OpenCode terminal: 'opencode' executable not found in PATH", vim.log.levels.ERROR)
+                        return
+                    end
+
+                    root = vim.fs.normalize(root)
+                    Snacks.terminal.toggle({ "opencode" }, {
+                        cwd = root,
+                        count = 1,
+                        win = {
+                            position = "float",
+                            keys = {
+                                q = "hide",
+                            },
+                        },
+                    })
+                end,
+                desc = "開啟 OpenCode 浮動終端",
+            },
+        },
         opts = function(_, opts)
             opts.dashboard = opts.dashboard or {}
             opts.dashboard.preset = opts.dashboard.preset or {}
