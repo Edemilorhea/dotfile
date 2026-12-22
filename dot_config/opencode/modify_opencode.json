@@ -11,7 +11,7 @@
 {{- $base := `
 {
     "$schema": "https://opencode.ai/config.json",
-    "model": "omniroute/claude-opus",
+    "model": "omniroute/thinking",
     "autoupdate": true,
     "compaction": {
         "auto": false,
@@ -47,9 +47,64 @@
             // Each model is an OmniRoute combo: the first target is the main
             // subscription and the second is used only when its quota runs out.
             // Variants send reasoningEffort; the combos hold base models only.
+            // The role entries (ultra-thinking, thinking, implementation, search, chat) reference another combo, so switching vendors happens in OmniRoute.
             "models": {
+                "ultra-thinking": {
+                    "name": "Ultra Thinking",
+                    "modelID": "Ultra-Thinking",
+                    "limit": { "context": 872000, "output": 128000 },
+                    "variants": [
+                        { "id": "low", "settings": { "reasoningEffort": "low" } },
+                        { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+                        { "id": "high", "settings": { "reasoningEffort": "high" } },
+                        { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } }
+                    ]
+                },
+                "thinking": {
+                    "name": "Thinking",
+                    "modelID": "Thinking",
+                    "limit": { "context": 872000, "output": 128000 },
+                    "variants": [
+                        { "id": "low", "settings": { "reasoningEffort": "low" } },
+                        { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+                        { "id": "high", "settings": { "reasoningEffort": "high" } },
+                        { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } }
+                    ]
+                },
+                "implementation": {
+                    "name": "Implementation",
+                    "modelID": "Implementation",
+                    "limit": { "context": 872000, "output": 128000 },
+                    "variants": [
+                        { "id": "low", "settings": { "reasoningEffort": "low" } },
+                        { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+                        { "id": "high", "settings": { "reasoningEffort": "high" } },
+                        { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } }
+                    ]
+                },
+                "search": {
+                    "name": "Search",
+                    "modelID": "Search",
+                    "limit": { "context": 872000, "output": 65536 },
+                    "variants": [
+                        { "id": "low", "settings": { "reasoningEffort": "low" } },
+                        { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+                        { "id": "high", "settings": { "reasoningEffort": "high" } }
+                    ]
+                },
+                "chat": {
+                    "name": "Chat",
+                    "modelID": "Chat",
+                    "limit": { "context": 500000, "output": 65536 },
+                    "variants": [
+                        { "id": "low", "settings": { "reasoningEffort": "low" } },
+                        { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+                        { "id": "high", "settings": { "reasoningEffort": "high" } },
+                        { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } }
+                    ]
+                },
                 "claude-opus": {
-                    "name": "Claude Opus 5.5 (fallback Codex Sol)",
+                    "name": "Claude Opus 5.6 (fallback Codex Sol)",
                     "modelID": "Claude-Opus",
                     "limit": { "context": 872000, "output": 128000 },
                     "variants": [
@@ -60,7 +115,7 @@
                     ]
                 },
                 "claude-fable": {
-                    "name": "Claude Fable 5.1 (fallback Codex Sol)",
+                    "name": "Claude Fable 5.2 (fallback Codex Astra)",
                     "modelID": "Claude-Fable",
                     "limit": { "context": 872000, "output": 128000 },
                     "variants": [
@@ -71,7 +126,7 @@
                     ]
                 },
                 "claude-sonnet": {
-                    "name": "Claude Sonnet 5.5 (fallback Codex Luna)",
+                    "name": "Claude Sonnet 5.6 (fallback Codex Luna)",
                     "modelID": "Claude-Sonnet",
                     "limit": { "context": 872000, "output": 128000 },
                     "variants": [
@@ -93,7 +148,7 @@
                     ]
                 },
                 "codex-astra": {
-                    "name": "GPT-6.2 Astra (fallback Claude Opus)",
+                    "name": "GPT-6.3 Astra (fallback Claude Fable)",
                     "modelID": "Codex-Astra",
                     "limit": { "context": 872000, "output": 128000 },
                     "variants": [
@@ -115,7 +170,7 @@
                     ]
                 },
                 "gemini-hydrogen": {
-                    "name": "Gemini 4 Hydrogen Sonar (fallback Claude Sonnet, Codex Luna)",
+                    "name": "Gemini 4 Hydrogen (fallback Gemini 4 Neon)",
                     "modelID": "Gemini-Hydrogen",
                     "limit": { "context": 872000, "output": 65536 },
                     "variants": [
@@ -177,7 +232,7 @@
         // them to the read, grep, and glob tools. Each pipeline segment is
         // matched on its own, so output-shaping cmdlets are listed too.
         "plan": {
-            "model": "omniroute/claude-opus",
+            "model": "omniroute/thinking",
             "permissions": [
                 { "action": "edit", "resource": "*", "effect": "deny" },
                 { "action": "edit", "resource": "~/.opencode/plan/*", "effect": "allow" },
@@ -275,10 +330,10 @@
             ]
         },
         "general": {
-            "model": "omniroute/claude-opus"
+            "model": "omniroute/thinking"
         },
         "explore": {
-            "model": "omniroute/claude-sonnet"
+            "model": "omniroute/implementation"
         }
     },
     // Replaces the v1 mandatory-format.ts plugin. The builtins already detect a

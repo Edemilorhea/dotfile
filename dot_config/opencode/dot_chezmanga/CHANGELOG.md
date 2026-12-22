@@ -1,5 +1,34 @@
 # OpenCode Chezmoi Changelog
 
+## 2026-12-22T12:01:55+08:00 - Reference OmniRoute role models
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64
+- Scope: `opencode.json` (`model`, `agents`, `providers.omniroute.models`)
+- Summary: Added the role models `ultra-thinking`, `thinking`, `implementation`, `search`, and `chat`. The default model, `plan`, and `general` use `thinking`; `explore` uses `implementation`. Switching vendors now happens in the OmniRoute combos.
+- Important records:
+  - Each role combo references another combo (`combo-ref`). The vendor model entries stay for older sessions.
+  - Every machine's OmniRoute needs the five role combos before this config is applied there.
+  - Fable and Astra are now each other's fallback, so their display names changed.
+- Portability: No paths or machine values.
+- Chezmoi: Edited one existing managed source and applied only that target.
+- Verification: All five role combos returned HTTP 200 with the expected primary model.
+
+## 2026-12-22T11:31:56+08:00 - Sync OmniRoute model display names
+
+- Status: Completed
+- Machine: srv2137060
+- Platform: Linux x86_64
+- Scope: `opencode.json` (`providers.omniroute.models`)
+- Summary: Display names now match the OmniRoute combos: Claude Opus 5.6, Sonnet 5.6, Fable 5.2, GPT-6.3 Astra, and Gemini 4 Hydrogen (fallback Gemini 4 Neon).
+- Important records:
+  - Only `name` values changed. Model keys and `modelID` values already matched the combo names.
+  - The OmniRoute combos were updated through its API and are not chezmoi-managed.
+- Portability: No paths or machine values.
+- Chezmoi: Edited one existing managed source and applied only that target.
+- Verification: Scoped `chezmoi diff` showed only the five name changes before apply.
+
 ## 2026-12-21T01:05:26+08:00 - Add local_* to project .gitignore
 
 - Status: Completed
