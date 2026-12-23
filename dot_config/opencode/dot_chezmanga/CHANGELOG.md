@@ -1702,3 +1702,17 @@
 - Portability: Platform-neutral text.
 - Chezmoi: Updated the existing managed source and applied the target.
 - Verification: Not verified; observe delegation behavior in later sessions.
+
+## 2026-12-23T23:36:03+08:00 - Pyramid reply shape and skill selection rules
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl ("Reply shape and communication skills", formerly "Communication skills")
+- Summary: Every substantive reply is built as a pyramid. The reader's situation decides which of `wait-what`, `eli5-explainer`, `asd-ste100`, and `iso-24495-plain-language` to load. Repair wins over a format the user names.
+- Important records:
+  - The rules stay in AGENTS.md because it is always loaded. No separate skill was created.
+  - An earlier draft limited each reply to three new concepts and one decision. That limit was dropped, so its test results do not cover this text.
+- Portability: Platform-neutral text.
+- Chezmoi: Updated the existing managed source and applied the target.
+- Verification: Inspected the rendered rule; agent behavior is not verified.
