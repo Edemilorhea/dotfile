@@ -49,6 +49,7 @@ When two instructions conflict, apply the first rule below that matches:
 - A spec, report, guide, requirement, or onboarding document: load `iso-24495-plain-language` and `asd-ste100`. Deliver the complete document, with the main line and one concrete example before the technical detail.
 - Never postpone a risk or an open question that changes the result.
 - Use ASCII diagrams when they help explain relationships or flow.
+- Never wrap an `http://` or `https://` URL in `**`: the closing `**` is easily parsed as part of the URL. Write the URL bare, or enclose it in `()` or `「」`. This also applies when the URL is inside a longer bold phrase: end the bold before the URL.
 
 ### Writing and layout by situation
 
@@ -116,7 +117,7 @@ Detect the language from the content. Apply Chinese rules to Traditional Chinese
 
 ## Code quality review with Jev
 
-- Score with the `jev_review` MCP tool (OpenCode lists it as `jev-review_jev_review`) in two cases. Load the `jev-review` skill first.
+- Score with the `jev_review` MCP tool (OpenCode lists it as `jev-review_jev_review`) in two cases. Load the `jev-review` skill first. Score code only with `jev-review_jev_review`, never with `jev-judge_jev_review`.
   - A review: `/selfmade/review`, `/selfmade/adv-review` on an implementation or fix, `change-verification`, or any user request to review, audit, or score code quality.
   - An implementation that changes behavior, a public contract, or security, or that adds a feature, class, or module. Do not score docs, config, renames, or a local fix of about 10 lines.
 - Budget: score once as the baseline. Rescore with `previousEvaluation` only after a fix for a concrete cause of a weak dimension. Make at most 3 calls for one task, and improve only code that the task changed.
@@ -124,6 +125,7 @@ Detect the language from the content. Apply Chinese rules to Traditional Chinese
 - Send only the task, the focused diff, and the minimum surrounding files. The context leaves this machine for TypeSafe's Jev API: never send secrets, `.env` files, credentials, vendored code, or unrelated repository content.
 - Report per-dimension scores and deltas next to your own findings. Scores are evidence, not objectives; correctness and the user's requirements outrank score improvement.
 - If the `jev-review` skill does not load, `jev_review` is unavailable, or `TYPESAFE_API_KEY` is missing (the tool reports `JEV_API_KEY is not set`), state that in one line and finish without the score.
+- Decisions: when the user discusses a decision (work or personal) and the options and criteria can be listed, you may call `jev-judge` (`jev_decide` to pick among options, `jev_rerank` to order them, `jev_noul` for the probability of one statement) as a second opinion. Give your own reasoning first; Jev returns only probabilities over the options you supply.
 
 ## Configuration maintenance
 

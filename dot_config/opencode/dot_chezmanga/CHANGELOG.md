@@ -108,6 +108,62 @@
 - Portability: No paths or machine values.
 - Chezmoi: Edited existing modify template.
 - Verification: One live request through combo `Grok` answered from `grok-4.7`.
+## 2026-12-17T11:00:00+08:00 - Add Gemini Neon omniroute model
+
+- Status: Completed
+- Machine: tc-tseng
+- Platform: Windows x64
+- Scope: `opencode.json` (`providers.omniroute.models`)
+- Summary: Added `omniroute/gemini-neon` for the new OmniRoute combo `Gemini Neon` (`agy/gemini-4-neon-medium` -> `agy/claude-sonnet-5-5-high`).
+- Important records:
+  - The combo name contains a space, so `modelID` is `Gemini Neon` exactly.
+  - Context 1000000 follows the combo's `computed_context_length`; output 65536 and variants up to `high` follow `gemini-hydrogen`.
+- Portability: No paths or machine values.
+- Chezmoi: Edited existing modify template.
+- Verification: Applied; `opencode.json` contains the entry. A direct `/v1/chat/completions` call with model `Gemini Neon` returned 200 routed to `gemini-4-neon-medium` (content empty at `max_tokens: 20`, likely spent on reasoning). Not yet tested inside OpenCode.
+
+## 2026-12-16T11:05:00+08:00 - Jev judgment MCP rules
+
+- Status: Completed
+- Machine: tc-tseng
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl ("Code quality review with Jev")
+- Summary: Code scoring uses only `jev-review_jev_review`, not the `jev_review` of the new `jev-judge` MCP. Decision discussions may call `jev-judge` (`jev_decide`, `jev_rerank`, `jev_noul`) as a second opinion after the agent's own reasoning.
+- Important records:
+  - `jev-judge` is the opencode-assets asset `jev-judge-mcp` (`@jkudish/jev-mcp`); both Jev MCPs now read `TYPESAFE_API_KEY`.
+- Portability: Text only; no paths.
+- Chezmoi: Already managed; updated.
+- Verification: Not run (rule text only).
+
+## 2026-12-16T10:45:12+08:00 - Jev scoring threshold and budget
+
+- Status: Completed
+- Machine: tc-tseng
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl ("Code quality review with Jev")
+- Summary: Whoever changes code scores it with `jev_review` as part of implementation. Scoring applies only to behavior, public-contract, security, or new feature/class/module changes; docs, config, renames, and ~10-line local fixes are skipped. At most 3 calls per task; every rescore and later review passes the previous response as `previousEvaluation`.
+- Important records:
+  - Fixes the conflict where Jev ran only during reviews, so implementations were scored inconsistently and never compared with earlier scores.
+  - Matching Implementer, `/selfmade/review`, and `/selfmade/adv-review` changes live in opencode-assets.
+- Portability: Text only; no paths.
+- Chezmoi: Already managed; updated.
+- Verification: Not run (rule text only).
+
+## 2026-12-15T17:31:19+08:00 - Pad blank lines before dprint for JS/TS
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: Windows x64
+- Scope: `opencode.json` (`formatter`), `scripts/pad-blank-lines.mjs` (new)
+- Summary: 新增 formatter `pad-dprint`（.js/.jsx/.ts/.tsx），執行 `node scripts/pad-blank-lines.mjs $FILE --dprint`：先補空行，再在檔案目錄執行 `dprint fmt`。`dprint` 這個 formatter 不再處理這四種副檔名，其他副檔名不變。
+- Important records:
+  - dprint 只保留空行、不會補空行。這個腳本補兩種：頂層 statement 之間（相鄰 import 除外），以及物件字面量中有任一成員跨多行時的成員之間。成員全是單行的物件不動。JSDoc 跟著成員，空行補在註解上方。
+  - 用專案自己的 `typescript` 解析（從檔案目錄往上找）；找不到就不改檔。不新增依賴，不改專案設定。
+  - formatter 指令不經過 shell，所以腳本路徑由 template 從 `.chezmoi.homeDir` 組成絕對路徑。
+  - `--dprint` 以檔案所在目錄當 cwd 執行 dprint，因為 GHGRS 的 `dprint.json` 在 `src/apps/web`，不在 workspace 根目錄。原本的 `dprint` formatter 也有同樣的限制，沒有修改。
+- Portability: 不寫死機器路徑；需要 `node` 和 `dprint` 在 PATH 上。
+- Chezmoi: 編輯 modify template，新增 `dot_config/opencode/scripts/pad-blank-lines.mjs`，並套用。
+- Verification: `--self-test` 通過（含 CRLF、冪等、單行物件不變）。用拿掉空行的 `filing-extension.service.ts` 副本跑 `--dprint`，exit 0，`filingExtensionApi` 的方法之間補上空行；連跑兩次結果相同。OpenCode 尚未重啟，還沒觀察到 LLM 寫檔後的實際觸發。
 
 ## 2026-12-03T13:52:20+08:00 - Add Gemini-Hydrogen omniroute model, rename Codex 6.2 combos
 
@@ -1702,6 +1758,32 @@
 - Portability: Platform-neutral text.
 - Chezmoi: Updated the existing managed source and applied the target.
 - Verification: Not verified; observe delegation behavior in later sessions.
+
+## 2026-12-21T12:30:29+08:00 - Resolve autostash conflicts in AGENTS.md and opencode.json
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl, modify_opencode.json
+- Summary: A pull restored a local autostash on top of newer upstream edits and left conflict markers in both files. AGENTS.md keeps the upstream Jev section and adds two lines that existed only in the stash: score only with `jev-review_jev_review`, and the `jev-judge` decision rule. opencode.json keeps both provider models, upstream `grok` and stashed `gemini-neon`.
+- Important records:
+  - The `stash@{0}` autostash entry was left in place and still needs a separate drop.
+- Portability: no machine-specific values added.
+- Chezmoi: updated; both targets applied.
+- Verification: no conflict markers in source or target; the rendered opencode.json parses; both files use LF only.
+
+## 2026-12-23T09:37:53+08:00 - Forbid bold markers around URLs
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl
+- Summary: Agents must not wrap an http or https URL in bold markers. They write it bare or enclose it in `()` or `「」`.
+- Important records:
+  - The closing bold marker was often parsed as part of the URL.
+- Portability: Platform-neutral text.
+- Chezmoi: Updated the existing managed source and applied the target.
+- Verification: Inspected the rendered rule; agent behavior is not verified.
 
 ## 2026-12-23T23:36:03+08:00 - Pyramid reply shape and skill selection rules
 

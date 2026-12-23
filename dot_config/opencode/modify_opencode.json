@@ -189,6 +189,16 @@
                         { "id": "high", "settings": { "reasoningEffort": "high" } },
                         { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } }
                     ]
+                },
+                "gemini-neon": {
+                    "name": "Gemini 4 Neon (fallback Claude Sonnet)",
+                    "modelID": "Gemini Neon",
+                    "limit": { "context": 1000000, "output": 65536 },
+                    "variants": [
+                        { "id": "low", "settings": { "reasoningEffort": "low" } },
+                        { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+                        { "id": "high", "settings": { "reasoningEffort": "high" } }
+                    ]
                 }
             }
         }
@@ -339,7 +349,23 @@
     // Replaces the v1 mandatory-format.ts plugin. The builtins already detect a
     // project-local prettier dependency and a biome.json; dprint is not a v2
     // builtin, so it is declared here with mandatory-format.ts's extension list.
+    // JS/TS go through pad-dprint: scripts/pad-blank-lines.mjs adds the blank
+    // lines dprint cannot create, then runs "dprint fmt" itself (--dprint).
     "formatter": {
+        "pad-dprint": {
+            "command": [
+                "node",
+                "SCRIPT_PATH_SET_BELOW",
+                "$FILE",
+                "--dprint"
+            ],
+            "extensions": [
+                ".js",
+                ".jsx",
+                ".ts",
+                ".tsx"
+            ]
+        },
         "dprint": {
             "command": [
                 "dprint",
@@ -350,15 +376,11 @@
                 ".cjs",
                 ".css",
                 ".html",
-                ".js",
                 ".json",
-                ".jsx",
                 ".md",
                 ".mjs",
                 ".scss",
                 ".toml",
-                ".ts",
-                ".tsx",
                 ".yaml",
                 ".yml"
             ]
@@ -366,6 +388,9 @@
     }
 }
 ` | fromJsonc -}}
+{{- /* The formatter command runs without a shell, so "~" is not expanded: write the absolute path. */ -}}
+{{- $padScript := printf "%s/.config/opencode/scripts/pad-blank-lines.mjs" (.chezmoi.homeDir | replace "\\" "/") -}}
+{{- $_ := set (index $base.formatter "pad-dprint") "command" (list "node" $padScript "$FILE" "--dprint") -}}
 {{- $_ := set $base.providers.omniroute.settings "baseURL" (get . "omnirouteBaseURL" | default "http://127.0.0.1:20128/v1") -}}
 {{- /* The rtk plugin rewrites "X" to "rtk X" before permission matching, so mirror every plan shell allow. */ -}}
 {{- $plan := $base.agents.plan.permissions -}}
