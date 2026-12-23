@@ -50,8 +50,24 @@ return {
             opts.formatters_by_ft[filetype] = { "dprint" }
         end
 
+        -- JS/TS 先補 dprint 不會產生的空行，再交給 dprint（腳本與 OpenCode 共用）。
+        for _, filetype in ipairs({ "javascript", "javascriptreact", "typescript", "typescriptreact" }) do
+            opts.formatters_by_ft[filetype] = { "pad_blank_lines", "dprint" }
+        end
+
         opts.formatters = vim.tbl_deep_extend("force", opts.formatters or {}, {
             dprint = {
+                require_cwd = true,
+            },
+            -- 與 dprint 同條件（需專案 dprint 設定），避免只補空行卻沒有 dprint 收尾。
+            pad_blank_lines = {
+                command = "node",
+                args = { vim.fn.expand("~/.config/opencode/scripts/pad-blank-lines.mjs"), "$FILENAME" },
+                stdin = false,
+                cwd = function(self, ctx)
+                    local root_file = require("conform.util").root_file
+                    return root_file({ "dprint.json", ".dprint.json", "dprint.jsonc", ".dprint.jsonc" })(self, ctx)
+                end,
                 require_cwd = true,
             },
             stylua = {

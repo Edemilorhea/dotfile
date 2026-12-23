@@ -661,3 +661,17 @@
 - Portability: Only activates in SSH + tmux sessions; local Windows behavior is unchanged.
 - Chezmoi: Updated the existing managed source and applied the target.
 - Verification: Not verified by the agent on a remote host.
+## 2026-12-15T17:31:19+08:00 - Pad blank lines before dprint for JS/TS
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: windows/x64
+- Scope: `lua/plugins/formatting.lua`
+- Summary: JS/TS/JSX/TSX 現在先跑 conform formatter `pad_blank_lines`，再跑 dprint。前者補 dprint 不會產生的空行：頂層 statement 之間（相鄰 import 除外），以及有任一成員跨多行的物件字面量的成員之間。
+- Important records:
+  - 腳本是 `~/.config/opencode/scripts/pad-blank-lines.mjs`，與 OpenCode 的 `pad-dprint` formatter 共用，由 chezmoi 管理（`dot_config/opencode/scripts/`）。
+  - 條件和 dprint 相同：`cwd` 往上找 dprint 設定，`require_cwd = true`。沒有 dprint 收尾的專案不只補空行。
+  - 腳本從檔案目錄往上解析專案的 `typescript`；找不到就不改檔。
+- Portability: 腳本路徑用 `vim.fn.expand("~/...")`，沒有寫死機器路徑。
+- Chezmoi: 更新 `formatting.lua` 並套用。
+- Verification: `loadfile` 解析成功；source 和 target hash 一致。腳本 self-test 和實際檔案測試在 OpenCode 那邊做過。沒有在 live Neovim 裡實際存檔。
