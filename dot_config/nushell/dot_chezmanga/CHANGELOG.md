@@ -285,3 +285,17 @@
 - Portability: Windows-only block; no host-specific values added.
 - Chezmoi: Already managed; updated source and applied the single target.
 - Verification: Edit inspected only; OpenCode exit behavior not tested.
+## 2026-12-24T09:54:14+08:00 - Remove the OpenTUI alternate-screen override
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: windows/x64
+- Scope: `env.nu`
+- Summary: Removed `OTUI_USE_ALTERNATE_SCREEN=false`, because it stops `opencode mini` from starting.
+- Important records:
+  - With the variable, `opencode mini` v2.6.7 fails with `externalOutputMode "capture-stdout" requires screenMode "split-footer"`. Without it, `mini` starts.
+  - The variable was added on 2026-09-07 to avoid a Windows ConPTY crash when OpenCode exits. If the crash returns, restore the line and start mini with `do { hide-env OTUI_USE_ALTERNATE_SCREEN; opencode mini }`.
+  - `OPENTUI_IMAGE_PROTOCOL=kitty` is unchanged; image preview does not depend on the removed variable.
+- Portability: Windows-only block; no host-specific values.
+- Chezmoi: Already managed; updated source and applied the single target.
+- Verification: `mini` start tested in an isolated psmux server with and without the variable. Exit behavior of the full TUI is not tested.
