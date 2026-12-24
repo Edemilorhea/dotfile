@@ -46,8 +46,6 @@ if $nu.os-info.name != "windows" {
 # Windows：把使用者設定目錄加入 PATH
 if $nu.os-info.name == "windows" {
     $env.PATH = ($env.PATH | append $"($env.USERPROFILE)\\.config")
-    # Avoid the OpenTUI alternate-screen exit path that crashes Windows ConPTY.
-    $env.OTUI_USE_ALTERNATE_SCREEN = "false"
     # psmux pane 改用較新的 ConPTY（系統內建版會丟掉圖片序列），讓 opencode 圖片能傳到終端機
     # 已停用：tcmux 隨附 conpty/，未設定時自動使用；設為 "off" 可強制用系統內建版
     # $env.PSMUX_CONPTY_DIR = $"($env.USERPROFILE)/scoop/apps/noctty/current"

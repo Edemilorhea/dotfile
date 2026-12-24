@@ -271,3 +271,17 @@
 - Portability: The script is managed under the PowerShell scope; `pimg` prints a hint when it is missing.
 - Chezmoi: Updated managed source.
 - Verification: Not verified; `nu` is not installed on this machine.
+
+## 2026-12-24T10:12:18+08:00 - Restore OpenTUI alternate screen on Windows
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `env.nu`
+- Summary: Removed `OTUI_USE_ALTERNATE_SCREEN=false` at the user's request, so OpenCode uses OpenTUI's default screen mode again.
+- Important records:
+  - This reverts the 2026-09-07 workaround for the ConPTY crash on OpenCode exit. If the crash returns, restore that setting.
+  - Takes effect in terminals that do not inherit the old value; running psmux servers keep it until restarted.
+- Portability: Windows-only block; no host-specific values added.
+- Chezmoi: Already managed; updated source and applied the single target.
+- Verification: Edit inspected only; OpenCode exit behavior not tested.
