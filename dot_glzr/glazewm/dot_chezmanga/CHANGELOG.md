@@ -311,3 +311,18 @@
 - Portability: The template checks for the Scoop installation of tczbar. Machines without it keep the Zebar configuration.
 - Chezmoi: Updated the already managed `config.yaml.tmpl`.
 - Verification: The rendered YAML parsed, and the output without tczbar was identical to the previous configuration. GlazeWM was not started with this configuration.
+
+## 2026-12-26T17:53:25+08:00 - Use tczbar fullscreen and handle WinRust windows
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `config.yaml`
+- Summary: `Alt+F` runs `tczbar fullscreen` where tczbar is installed. WinRust Settings opens floating and centered, and WinRust `topbar` windows are ignored.
+- Important records:
+  - WinRust 0.8.9 shrinks GlazeWM's own fullscreen windows and has no setting to turn this off.
+  - `tczbar fullscreen` needs tczbar 0.1.1 or later.
+  - WinRust Settings is only system-DPI aware and was misplaced when tiled in the leftmost column next to a monitor with another scale.
+- Portability: Machines without tczbar keep `toggle-fullscreen`. The two WinRust rules apply to every machine and have no effect without WinRust.
+- Chezmoi: Updated the already managed `config.yaml.tmpl`.
+- Verification: GlazeWM reloaded the configuration. The user confirmed `Alt+F` with the same code before release. The Settings window position was measured as correct after floating.

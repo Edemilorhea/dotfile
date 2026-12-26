@@ -159,6 +159,17 @@ window_rules:
     match:
       - window_process: { equals: 'mstsc' }
 
+  # WinRust Settings is only system-DPI aware. Next to a monitor with another
+  # scale, Windows misplaces it when it is tiled in the leftmost column.
+  - commands: ['set-floating --centered']
+    match:
+      - window_process: { equals: 'rust-settings' }
+
+  # WinRust taskbar popups position themselves.
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'topbar' }
+
   # Let GlazeWM focus the switcher without putting it in the tiling layout.
   - commands: ['set-floating --centered']
     match:
@@ -315,7 +326,12 @@ keybindings:
     bindings: ['alt+t']
 
   # Change the focused window to be fullscreen.
+{{- if $tczbar }}
+  # WinRust 0.8.9 shrinks GlazeWM's own fullscreen windows, so tczbar does it.
+  - commands: ['shell-exec --hide-window tczbar fullscreen']
+{{- else }}
   - commands: ['toggle-fullscreen']
+{{- end }}
     bindings: ['alt+f']
 
   # Maximize the focused window while keeping status and task bars visible.
