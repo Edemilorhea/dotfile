@@ -1,12 +1,22 @@
+{{- /* Use tczbar where Scoop has installed it; keep Zebar on other machines. */ -}}
+{{- $tczbar := stat (joinPath .chezmoi.homeDir "scoop/apps/tczbar/current/tczbar.exe") -}}
 general:
   # Commands to run when the WM has started. This is useful for running a
   # script or launching another application.
+{{- if $tczbar }}
+  startup_commands: ['shell-exec --hide-window tczbar start']
+{{- else }}
   # Example: The below command launches Zebar and restarts it if it crashes.
   startup_commands: ['shell-exec --hide-window cmd.exe /d /c "{{ .chezmoi.homeDir | replace "/" "\\" }}\.glzr\glazewm\scripts\zebar-supervisor.cmd"']
+{{- end }}
 
   # Commands to run just before the WM is shutdown.
+{{- if $tczbar }}
+  shutdown_commands: ['shell-exec --hide-window tczbar quit']
+{{- else }}
   # Example: The below command kills Zebar.
   shutdown_commands: ['shell-exec --hide-window taskkill.exe /IM zebar.exe /F']
+{{- end }}
 
   # Commands to run after the WM config is reloaded.
   config_reload_commands: []
@@ -49,8 +59,13 @@ gaps:
 
   # Gap between windows and the screen edge.
   outer_gap:
+{{- if $tczbar }}
+    # Space for tczbar: margin_top + height + 2.
+    top: '40px'
+{{- else }}
     # Zebar reserves the top work area through dockToEdge.
     top: '0px'
+{{- end }}
     right: '0px'
     bottom: '0px'
     left: '0px'
@@ -133,6 +148,12 @@ workspaces:
   - name: '9'
 
 window_rules:
+{{- if $tczbar }}
+  # The status bar positions its own windows.
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'tczbar' }
+{{ end }}
   # Let Windows manage Remote Desktop clients without GlazeWM interference.
   - commands: ['ignore']
     match:
@@ -200,12 +221,14 @@ binding_modes:
       # Press enter/escape to return to default keybindings.
       - commands: ['wm-disable-binding-mode --name resize']
         bindings: ['escape', 'enter']
+{{- if not $tczbar }}
 
   # Keep normal GlazeWM shortcuts disabled while the Zebar window switcher is open.
   - name: 'window-switcher'
     keybindings:
       - commands: ['wm-disable-binding-mode --name window-switcher']
         bindings: ['escape', 'alt+shift+g']
+{{- end }}
 
   # Release all other GlazeWM shortcuts while this mode is active.
   - name: 'passthrough'
@@ -276,10 +299,12 @@ keybindings:
   # Change focus from tiling windows -> floating -> fullscreen.
   - commands: ['wm-cycle-focus']
     bindings: ['alt+c']
+{{- if not $tczbar }}
 
   # Open the Zebar window switcher on the focused monitor.
   - commands: ['wm-enable-binding-mode --name window-switcher']
     bindings: ['alt+shift+g']
+{{- end }}
 
   # Float the focused window at a usable centered size.
   - commands: ['set-floating --centered --width 900px --height 650px']
@@ -294,7 +319,11 @@ keybindings:
     bindings: ['alt+f']
 
   # Maximize the focused window while keeping status and task bars visible.
+{{- if $tczbar }}
+  - commands: ['shell-exec --hide-window tczbar zoom']
+{{- else }}
   - commands: ['toggle-fullscreen --maximized']
+{{- end }}
     bindings: ['alt+z']
 
   # Minimize focused window.
@@ -312,10 +341,12 @@ keybindings:
   # Re-evaluate configuration file.
   - commands: ['wm-reload-config']
     bindings: ['alt+shift+r']
+{{- if not $tczbar }}
 
   # Fully restart GlazeWM and Zebar to rebuild docked work areas.
   - commands: ['shell-exec --hide-window pwsh.exe -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File "{{ .chezmoi.homeDir | replace "/" "\\" }}\.glzr\glazewm\scripts\restart-glazewm.ps1"']
     bindings: ['alt+shift+w']
+{{- end }}
 
   # Focus the workspace that last had focus.
   - commands: ['focus --recent-workspace']

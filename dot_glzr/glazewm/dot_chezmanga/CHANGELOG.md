@@ -297,3 +297,17 @@
 - Portability: No change.
 - Chezmoi: Removed the script from this scope and restored the config template.
 - Verification: `config.yaml.tmpl` matches commit 75300b7.
+
+## 2026-12-26T16:57:43+08:00 - Switch from Zebar to tczbar where installed
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `config.yaml`
+- Summary: GlazeWM starts and stops tczbar, reserves 40px at the top, ignores tczbar windows, and runs `tczbar zoom` on `Alt+Z`. `Alt+Shift+G` and `Alt+Shift+W` are removed because they depend on Zebar.
+- Important records:
+  - The Zebar files and helper scripts stay in place so this change can be reverted.
+  - Uninstalling tczbar and applying again restores the Zebar configuration.
+- Portability: The template checks for the Scoop installation of tczbar. Machines without it keep the Zebar configuration.
+- Chezmoi: Updated the already managed `config.yaml.tmpl`.
+- Verification: The rendered YAML parsed, and the output without tczbar was identical to the previous configuration. GlazeWM was not started with this configuration.
