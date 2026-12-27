@@ -82,3 +82,10 @@ def --wrapped pimg [...rest] {
     if not ($script | path exists) { print $"? 找不到 ($script)：請先 chezmoi apply"; return }
     ^pwsh -NoProfile -STA -File $script ...$rest
 }
+
+def --env reload-path [] {
+    let user = (registry query --hkcu 'Environment' Path | get value)
+    let machine = (registry query --hklm 'SYSTEM\CurrentControlSet\Control\Session Manager\Environment' Path | get value)
+    let fresh = ([$user $machine] | each { |p| $p | split row (char esep) } | flatten | where { |p| $p | is-not-empty })
+    $env.PATH = ($env.PATH | append $fresh | uniq)
+}
