@@ -299,3 +299,16 @@
 - Portability: Windows-only block; no host-specific values.
 - Chezmoi: Already managed; updated source and applied the single target.
 - Verification: `mini` start tested in an isolated psmux server with and without the variable. Exit behavior of the full TUI is not tested.
+
+## 2026-12-28T00:38:25+08:00 - Add reload-path command
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `modules/commands.nu`
+- Summary: Added `reload-path`, which appends the current user and machine PATH entries from the Windows registry to the running session.
+- Important records:
+  - Existing session entries are kept and duplicates are removed; entries deleted from the registry stay until a new session starts.
+- Portability: The command is Windows-only because it reads the registry; it contains no machine-specific path.
+- Chezmoi: Captured the existing local edit into the already managed `modules/commands.nu` source.
+- Verification: Reviewed the scoped diff; the command was not executed.
