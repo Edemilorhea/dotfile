@@ -159,11 +159,17 @@ window_rules:
     match:
       - window_process: { equals: 'mstsc' }
 
-  # WinRust Settings is only system-DPI aware. Next to a monitor with another
-  # scale, Windows misplaces it when it is tiled in the leftmost column.
+  # These WinRust apps are only system-DPI aware. Next to a monitor with another
+  # scale, Windows misplaces them when they are tiled in the leftmost column.
   - commands: ['set-floating --centered']
     match:
       - window_process: { equals: 'rust-settings' }
+      - window_process: { equals: 'photoview' }
+
+  # Standard Windows dialogs keep their own size, even when they are resizable.
+  - commands: ['set-floating --centered']
+    match:
+      - window_class: { equals: '#32770' }
 
   # WinRust taskbar popups position themselves.
   - commands: ['ignore']
@@ -318,7 +324,9 @@ keybindings:
 {{- end }}
 
   # Float the focused window at a usable centered size.
-  - commands: ['set-floating --centered --width 900px --height 650px']
+  # Separate commands: set-floating ignores size and position once a window has
+  # been placed manually.
+  - commands: ['set-floating', 'size --width 900px --height 650px', 'position --centered']
     bindings: ['alt+shift+space']
 
   # Change the focused window to be tiling.
@@ -327,7 +335,7 @@ keybindings:
 
   # Change the focused window to be fullscreen.
 {{- if $tczbar }}
-  # WinRust 0.8.9 shrinks GlazeWM's own fullscreen windows, so tczbar does it.
+  # tczbar uses GlazeWM's own fullscreen or its own, as chosen in its settings.
   - commands: ['shell-exec --hide-window tczbar fullscreen']
 {{- else }}
   - commands: ['toggle-fullscreen']

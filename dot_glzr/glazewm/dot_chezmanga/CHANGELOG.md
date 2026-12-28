@@ -326,3 +326,31 @@
 - Portability: Machines without tczbar keep `toggle-fullscreen`. The two WinRust rules apply to every machine and have no effect without WinRust.
 - Chezmoi: Updated the already managed `config.yaml.tmpl`.
 - Verification: GlazeWM reloaded the configuration. The user confirmed `Alt+F` with the same code before release. The Settings window position was measured as correct after floating.
+
+## 2026-12-28T22:10:59+08:00 - Float the WinRust photo viewer and standard dialogs
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `config.yaml`
+- Summary: The WinRust photo viewer and standard Windows dialogs (class `#32770`) open floating and centered instead of tiled.
+- Important records:
+  - The photo viewer is only system-DPI aware, like WinRust Settings.
+  - GlazeWM 3.10.1 floats only windows that cannot be resized. It does not check for an owner window, and window rules cannot match one, so resizable settings windows with their own class need a rule per application.
+- Portability: The rules apply to every machine and have no effect when no window matches.
+- Chezmoi: Updated the already managed `config.yaml.tmpl`.
+- Verification: The rendered rules were inspected. GlazeWM was not running, so the behavior is untested.
+
+## 2026-12-29T01:32:13+08:00 - Reset floating size with Alt+Shift+Space and use tczbar 0.1.3 settings
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `config.yaml`
+- Summary: `Alt+Shift+Space` now resizes and centers windows that are already floating. `Alt+Z` and `Alt+F` keep running tczbar, which uses GlazeWM's own behavior by default since 0.1.3.
+- Important records:
+  - GlazeWM 3.10.1 ignores the size and position of `set-floating` after a window has been placed manually, so the binding uses three commands.
+  - The choice between GlazeWM and tczbar for `Alt+Z` and `Alt+F` is stored in `~/.config/tczbar/config.toml`, which chezmoi does not manage.
+- Portability: The `Alt+Shift+Space` change applies to every machine. Machines without tczbar keep the native `Alt+Z` and `Alt+F` bindings.
+- Chezmoi: Updated the already managed `config.yaml.tmpl`.
+- Verification: GlazeWM reloaded the configuration. The user approved the tczbar test build before release; no separate result was recorded for `Alt+Shift+Space`.
