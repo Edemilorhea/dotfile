@@ -178,6 +178,13 @@ This machine runs only OpenCode V2, as `opencode`, at its default paths. V1 was 
 - Before modifying configuration, themes, scripts, or their deployment assets, check the requested paths and their nearest ancestors for a `.chezmanga/` marker. In chezmoi source state, also recognize the encoded `dot_chezmanga/` name.
 - Load `chezmoi-management` when a marker is found or whenever the user asks to put something under chezmoi management.
 
+## Git sync audit list
+
+- The shared list is `git-sync-repositories.json` in the `opencode-assets` repository: `repositories` holds audited projects, `exclusions` holds declined ones. Each machine maps IDs to its own paths in the untracked `local_git-sync-paths.json` beside it.
+- When you work in a Git project that is in neither `repositories` nor `exclusions`, and the directory is not a linked worktree, ask the user once whether to add it. Never add it without approval.
+- Match by repository identity (its remote), not by folder path or branch name.
+- If the user declines, record the project in `exclusions` and do not ask again. Remove that record and add the project only when the user asks for it.
+
 ## Line endings
 
 - Before manually editing source code or structured configuration, determine its line ending from the nearest applicable `.editorconfig` or `.gitattributes`, then from the file's existing consistent line ending, and then from the repository's dominant convention. Use the operating-system convention only when none of those sources provides an answer: CRLF on Windows and LF on Unix-like systems.

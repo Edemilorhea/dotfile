@@ -1836,3 +1836,16 @@
 - Portability: Platform-neutral text.
 - Chezmoi: Updated the existing managed template and applied AGENTS.md.
 - Verification: Replayed three real confused questions from one kratos session, three runs each. All nine runs loaded `wait-what`. Whether the replies are easier to understand is for the user to judge. The one-concept limit, ordinary questions, other primary agents, and post-fold behavior are not verified.
+
+## 2026-12-30T01:20:00+08:00 - Git sync audit list rule
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl (Git sync audit list)
+- Summary: Agents ask once before adding an unlisted Git project to the shared audit list, and record declined projects.
+- Important records:
+  - The rule moved here from the unmanaged ~/AGENTS.md. The list and the audit script live in the opencode-assets repository.
+- Portability: Each machine keeps its own paths in the untracked local_git-sync-paths.json.
+- Chezmoi: Updated the existing managed template; the target was already applied.
+- Verification: The audit script ran once on this machine and confirmed all five repositories. Agent behavior is not verified.
