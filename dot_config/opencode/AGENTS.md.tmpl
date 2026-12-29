@@ -20,6 +20,7 @@ When two instructions conflict, apply the first rule below that matches:
 - If the user cannot reasonably judge the options, decide yourself with a stated reason instead of asking.
 - In a project repository, files and folders whose name starts with `local_` (for example `local_docs/`, `local_notes.md`) are the user's private material. When the project has or will have such a path, make sure the project's `.gitignore` contains `local_*`; add the rule if it is missing.
 - In Windows commands and configuration examples, prefer forward slashes (`/`) in paths. Use backslashes only when a tool explicitly requires them.
+- Write every command that the user will run in Nushell syntax, in a `nu` code block. Use another shell only when the user asks for it or the command cannot run in Nushell, and name that shell. This rule does not apply to commands that you run with the `shell` tool; those use the shell that the tool provides.
 
 ## Tool selection
 

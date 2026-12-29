@@ -1849,3 +1849,15 @@
 - Portability: Each machine keeps its own paths in the untracked local_git-sync-paths.json.
 - Chezmoi: Updated the existing managed template; the target was already applied.
 - Verification: The audit script ran once on this machine and confirmed all five repositories. Agent behavior is not verified.
+## 2026-12-30T01:36:49+08:00 - Give the user Nushell commands
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl ("Working style")
+- Summary: Agents write commands for the user to run in Nushell syntax.
+- Important records:
+  - The agent's own `shell` tool is unchanged. The `shell` field in `opencode.json` stays unset because it also changes the shell that agents use.
+- Portability: Platform-neutral text.
+- Chezmoi: Updated the existing managed source and applied the target.
+- Verification: Inspected the rendered rule; agent behavior is not verified.
