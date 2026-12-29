@@ -1798,3 +1798,41 @@
 - Portability: Platform-neutral text.
 - Chezmoi: Updated the existing managed source and applied the target.
 - Verification: Inspected the rendered rule; agent behavior is not verified.
+
+## 2026-12-29T14:00:51+08:00 - Global communication contract
+
+- Status: Partial
+- Machine: TC-TSENG
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl
+- Summary: Match answers to user intent, separate evidence from assumptions and distinguish conversation style from project deliverables.
+- Important records: Keep one native global source. No per-project copy or OCA changes.
+- Portability: Platform-neutral English instructions.
+- Chezmoi: Updated the existing managed template and applied AGENTS.md.
+- Verification: Live instruction updates received; scoped status clean and diff check passed. Iris answered the same selection question before and after; both distinguished current state from history. Cross-project and post-fold behavior not verified.
+
+## 2026-12-29T14:53:09+08:00 - Required pyramid shape in the communication contract
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl (Communication contract, Reply shape and communication skills)
+- Summary: Pyramid shape is required and checkable: true first sentence, two to four bold full-sentence claims, evidence under each claim. The two sections shrank from 5823 to 3315 characters.
+- Important records:
+  - The previous wording made structure optional. Session ses_d4068bb77ffeauCrpicYiqmMb3 received it at 14:02:50 and still answered without a pyramid, so loading was not the cause.
+- Portability: Platform-neutral text.
+- Chezmoi: Updated the existing managed template and applied AGENTS.md.
+- Verification: Two new kratos sessions in the DTM03 worktree used bold claim sentences with evidence below. Both still put a production-site risk after the pyramid. Other primary agents, long sessions, and post-fold behavior are not verified.
+
+## 2026-12-30T01:17:00+08:00 - Load wait-what on confusion and limit reply load
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: Windows x64
+- Scope: AGENTS.md.tmpl (Communication contract, Reply shape and communication skills)
+- Summary: A confused user triggers a required `wait-what` load. Each reply is limited to one new concept and one decision. The first sentence states only checked facts, and existing things keep their existing names.
+- Important records:
+  - In 43 real replies after the previous change, `wait-what` was never loaded, although the user said several times that the reply was not understood.
+- Portability: Platform-neutral text.
+- Chezmoi: Updated the existing managed template and applied AGENTS.md.
+- Verification: Replayed three real confused questions from one kratos session, three runs each. All nine runs loaded `wait-what`. Whether the replies are easier to understand is for the user to judge. The one-concept limit, ordinary questions, other primary agents, and post-fold behavior are not verified.
