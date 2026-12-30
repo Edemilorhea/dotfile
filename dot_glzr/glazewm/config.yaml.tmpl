@@ -1,7 +1,11 @@
 general:
   # Commands to run when the WM has started. This is useful for running a
   # script or launching another application.
+{{- if stat (joinPath .chezmoi.homeDir "AppData/Local/window-selector/window-selector.exe") }}
+  startup_commands: ['shell-exec --hide-window tczbar start', 'shell-exec %LOCALAPPDATA%/window-selector/window-selector.exe']
+{{- else }}
   startup_commands: ['shell-exec --hide-window tczbar start']
+{{- end }}
 
   # Commands to run just before the WM is shutdown.
   shutdown_commands: ['shell-exec --hide-window tczbar quit']
@@ -207,9 +211,9 @@ binding_modes:
         bindings: ['shift+k', 'shift+up']
       - commands: ['resize --height -1px']
         bindings: ['shift+j', 'shift+down']
-      # Press enter/escape to return to default keybindings.
+      # Press enter/escape or alt+r again to return to default keybindings.
       - commands: ['wm-disable-binding-mode --name resize']
-        bindings: ['escape', 'enter']
+        bindings: ['escape', 'enter', 'alt+r']
 
   # Release all other GlazeWM shortcuts while this mode is active.
   - name: 'passthrough'
@@ -244,19 +248,8 @@ keybindings:
   - commands: ['move --direction down']
     bindings: ['alt+shift+j', 'alt+shift+down']
 
-  # Resize focused window in predictable pixel increments.
-  - commands: ['resize --width -30px']
-    bindings: ['alt+u']
-  - commands: ['resize --width +30px']
-    bindings: ['alt+p']
-  - commands: ['resize --height +30px']
-    bindings: ['alt+o']
-  - commands: ['resize --height -30px']
-    bindings: ['alt+i']
-
-  # As an alternative to the resize keybindings above, resize mode enables
-  # resizing via arrow keys or HJKL. The binding mode is defined above with
-  # the name 'resize'.
+  # Resize mode enables resizing via arrow keys or HJKL. The binding mode is
+  # defined above with the name 'resize'.
   - commands: ['wm-enable-binding-mode --name resize']
     bindings: ['alt+r']
 
@@ -280,6 +273,10 @@ keybindings:
   # Change focus from tiling windows -> floating -> fullscreen.
   - commands: ['wm-cycle-focus']
     bindings: ['alt+c']
+
+  # List the windows of the current workspace.
+  - commands: ['shell-exec --hide-window tczbar switcher']
+    bindings: ['alt+shift+g']
 
   # Float the focused window at a usable centered size.
   # Separate commands: set-floating ignores size and position once a window has

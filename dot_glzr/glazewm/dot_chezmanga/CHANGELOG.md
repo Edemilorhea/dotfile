@@ -369,3 +369,56 @@
 - Portability: The configuration now requires tczbar on every machine. A machine without it has no status bar, and `Alt+Z` and `Alt+F` do nothing there. Applying does not delete Zebar files that another machine already has.
 - Chezmoi: Updated `config.yaml.tmpl` and `scripts/README.md`; removed the Zebar source files.
 - Verification: The rendered configuration differed only by the removed Zebar rules. GlazeWM accepted `wm-reload-config`, and no Zebar process was running afterwards. A sign-out or reboot was not tested.
+
+## 2026-12-30T19:48:45+08:00 - Start window-selector with GlazeWM and remove duplicate shortcuts
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `config.yaml`
+- Summary: GlazeWM starts window-selector together with tczbar when it is installed. Removed `Alt+U/I/O/P` (resize; use `Alt+R`) and `Alt+C` (cycle focus).
+- Important records:
+  - window-selector keeps running after GlazeWM exits, because it also works without GlazeWM.
+  - Its hotkey `Alt+W` and direct switch are set in `%APPDATA%/window-selector/config.toml`, which chezmoi does not manage. Do not bind `alt+w` in GlazeWM.
+- Portability: The startup command is rendered only where `%LOCALAPPDATA%/window-selector/window-selector.exe` exists. The removed shortcuts apply to every machine.
+- Chezmoi: Updated the already managed `config.yaml.tmpl`.
+- Verification: GlazeWM reloaded the configuration and launched window-selector with the same command. The window-selector log shows that `Alt+W` was registered. The overlay and a full GlazeWM restart are untested.
+
+## 2026-12-30T20:01:40+08:00 - Open the tczbar window switcher with Alt+Shift+G
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `config.yaml`
+- Summary: `Alt+Shift+G` runs `tczbar switcher`, which lists the windows of the current workspace.
+- Important records:
+  - tczbar 0.1.3 does not know the `switcher` command. This machine runs an unreleased build; other machines need the next release.
+- Portability: The binding applies to every machine and does nothing useful with tczbar 0.1.3 or older.
+- Chezmoi: Updated the already managed `config.yaml.tmpl`.
+- Verification: Three simulated `Alt+Shift+G` presses each opened the switcher, and Esc closed it.
+
+## 2026-12-31T00:59:43+08:00 - Restore Alt+C
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `config.yaml`
+- Summary: `Alt+C` cycles focus between tiling, floating and fullscreen windows again.
+- Important records:
+  - The user uses this shortcut; its removal on 2026-12-30 was a mistake. `Alt+U/I/O/P` stay removed.
+- Portability: The binding applies to every machine.
+- Chezmoi: Updated the already managed `config.yaml.tmpl`.
+- Verification: The rendered diff was inspected and GlazeWM was told to reload. The key press itself is untested.
+
+## 2026-12-31T01:03:03+08:00 - Leave resize mode with Alt+R
+
+- Status: Completed
+- Machine: DESKTOP-3JHKCAP
+- Platform: windows/x64
+- Scope: `config.yaml`
+- Summary: Pressing `Alt+R` again leaves resize mode. `Esc` and `Enter` still work.
+- Important records:
+  - Same enter/leave pattern as `Alt+Shift+P` for passthrough mode.
+- Portability: The binding applies to every machine.
+- Chezmoi: Updated the already managed `config.yaml.tmpl`.
+- Verification: Four simulated rounds entered and left the mode, confirmed by GlazeWM binding mode events. In an earlier run, rounds after the first produced no events; the cause is unknown.
