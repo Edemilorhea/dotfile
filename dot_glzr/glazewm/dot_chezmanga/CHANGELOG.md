@@ -354,3 +354,18 @@
 - Portability: The `Alt+Shift+Space` change applies to every machine. Machines without tczbar keep the native `Alt+Z` and `Alt+F` bindings.
 - Chezmoi: Updated the already managed `config.yaml.tmpl`.
 - Verification: GlazeWM reloaded the configuration. The user approved the tczbar test build before release; no separate result was recorded for `Alt+Shift+Space`.
+
+## 2026-12-30T09:59:43+08:00 - Remove Zebar
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: windows/x64
+- Scope: `config.yaml`, `scripts/`, `../zebar`
+- Summary: Removed the Zebar branches and window rules from the GlazeWM configuration, together with `zebar-supervisor.cmd`, `restart-glazewm.ps1`, and the whole `~/.glzr/zebar` folder. tczbar is now the only status bar.
+- Important records:
+  - A running `zebar-supervisor.cmd` kept starting the original Zebar next to tczbar. What started that supervisor was not identified.
+  - Zebar 3.3.1 was uninstalled from Scoop on this machine.
+  - The removed files remain available in the Git history before this change.
+- Portability: The configuration now requires tczbar on every machine. A machine without it has no status bar, and `Alt+Z` and `Alt+F` do nothing there. Applying does not delete Zebar files that another machine already has.
+- Chezmoi: Updated `config.yaml.tmpl` and `scripts/README.md`; removed the Zebar source files.
+- Verification: The rendered configuration differed only by the removed Zebar rules. GlazeWM accepted `wm-reload-config`, and no Zebar process was running afterwards. A sign-out or reboot was not tested.
