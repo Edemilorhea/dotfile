@@ -1,5 +1,18 @@
 # OpenCode Chezmoi Changelog
 
+## 2026-12-30T14:46:57+08:00 - Keep URLs separate from Chinese text
+
+- Status: Completed
+- Machine: TC-TSENG
+- Platform: Windows x64
+- Scope: `AGENTS.md.tmpl`
+- Summary: The URL rule now requires a bare URL to stand on its own line or be followed by a half-width space, so the terminal does not link the Chinese text after it.
+- Important records:
+  - Replaces the earlier advice to write URLs in `「」`, because the closing `」` can also join the link.
+- Portability: No paths or machine values.
+- Chezmoi: Edited one existing managed source and applied only that target.
+- Verification: Not run; rule text only. Scoped `chezmoi status` checked after apply.
+
 ## 2026-12-22T12:01:55+08:00 - Reference OmniRoute role models
 
 - Status: Completed
